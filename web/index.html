@@ -18,65 +18,56 @@
     </div>
   </header>
 
-  <main class="shell">
+  <main class="shell app">
     <section class="intro" aria-labelledby="title">
       <h1 id="title">Application Checklist</h1>
       <p>Check deadlines, eligibility, and what to submit, with quotes from the notice.</p>
     </section>
 
-    <section id="results" aria-labelledby="results-title" tabindex="-1" hidden>
-      <div class="deadline-band">
-        <div class="section-heading">
-          <div>
-            <h2 id="results-title">Deadlines in your time zone</h2>
-            <p id="user-zone" class="zone"></p>
-          </div>
-          <span id="deadline-warning" class="badge warning" hidden>⚠ Conflicting deadlines</span>
+    <div class="workspace">
+      <section id="results" aria-labelledby="results-title" tabindex="-1" hidden>
+        <div id="deadline-warning" class="deadline-warning" hidden>
+          <h2>⚠ Conflicting deadlines</h2>
+          <p id="deadline-policy">Both deadlines appear in the notice. An update may replace an earlier deadline. NoticeCheck cannot tell which deadline applies. Ask the organizer which deadline applies.</p>
         </div>
-        <p id="deadline-policy" class="warning-copy" hidden>Both deadlines appear in the notice. An update may replace an earlier deadline. NoticeCheck cannot tell which deadline applies. Ask the organizer.</p>
-        <ul id="local-deadlines" class="local-deadlines" aria-label="Deadlines in your time zone and as written"></ul>
-      </div>
+        <div class="deadline-band">
+          <h2 id="results-title">Deadlines in your time zone</h2>
+          <p id="user-zone" class="zone"></p>
+          <ul id="local-deadlines" class="local-deadlines" aria-label="Deadlines in your time zone and as written"></ul>
+        </div>
 
-      <div class="checklist-heading">
-        <h2>Checklist</h2>
-        <p>Use the Done boxes to track your progress. They start unchecked.</p>
-      </div>
-      <div class="checklists" id="checklists">
-        <table aria-label="Deadline checklist">
-          <caption>Deadlines</caption>
-          <thead><tr><th scope="col">Done</th><th scope="col">Item and quote</th></tr></thead>
-          <tbody id="deadline-rows"></tbody>
+        <div class="checklist-heading">
+          <h2 id="checklist-title">Checklist</h2>
+          <p>Done boxes start unchecked and are not saved.</p>
+        </div>
+        <table class="checklists" id="checklists" aria-labelledby="checklist-title">
+          <thead><tr><th scope="col">Done</th><th scope="col">Item</th><th scope="col"><span class="quote-label">Source quote</span></th></tr></thead>
+          <tbody id="deadline-rows" aria-label="Deadlines"></tbody>
+          <tbody id="eligibility-rows" aria-label="Eligibility"></tbody>
+          <tbody id="deliverable-rows" aria-label="What to submit"></tbody>
         </table>
-        <table aria-label="Eligibility checklist">
-          <caption>Eligibility</caption>
-          <thead><tr><th scope="col">Done</th><th scope="col">Item and quote</th></tr></thead>
-          <tbody id="eligibility-rows"></tbody>
-        </table>
-        <table aria-label="Submission checklist">
-          <caption>What to submit</caption>
-          <thead><tr><th scope="col">Done</th><th scope="col">Item and quote</th></tr></thead>
-          <tbody id="deliverable-rows"></tbody>
-        </table>
-      </div>
 
-      <section class="conflicts" id="conflicts" aria-labelledby="conflicts-title" hidden>
-        <h3 id="conflicts-title">Quotes showing conflicts</h3>
-        <p>Ask the organizer which statement applies.</p>
-        <ul id="conflict-quotes"></ul>
+        <details class="conflicts" id="conflicts" hidden>
+          <summary>Quotes showing conflicts</summary>
+          <p>Ask the organizer which statement applies.</p>
+          <ul id="conflict-quotes"></ul>
+        </details>
+        <p class="results-note">We show only items with a quote that appears exactly in the notice. <span id="dropped"></span></p>
+        <a class="quiet-link" href="#notice">Replace the notice ↓</a>
       </section>
-      <p class="results-note">We show only items with a quote that appears exactly in the notice. <span id="dropped"></span></p>
-      <a class="quiet-link" href="#notice">Replace the notice ↓</a>
-    </section>
 
-    <form class="input-panel" id="notice-form">
-      <div class="section-heading input-heading">
-        <div>
-          <h2><label for="notice">Paste an application notice</label></h2>
-          <p id="notice-hint">Try the example below or paste your own notice, then select Check.</p>
-        </div>
-        <button class="example-button" id="restore-example" type="button">Restore example</button>
-      </div>
-      <textarea id="notice" rows="9" spellcheck="false" aria-describedby="notice-hint" required>Community Data Hackathon
+      <details class="input-panel" id="notice-editor" open>
+        <summary>Edit notice</summary>
+        <form id="notice-form">
+          <div class="section-heading input-heading">
+            <div>
+              <h2><label for="notice">Paste an application notice</label></h2>
+              <p id="notice-hint">Try the example below or paste your own notice, then select Check.</p>
+            </div>
+            <button class="example-button" id="restore-example" type="button">Restore example</button>
+          </div>
+          <div class="notice-entry">
+            <textarea id="notice" rows="9" spellcheck="false" aria-describedby="notice-hint" required>Community Data Hackathon
 
 The application deadline is April 4, 2027 at 12:00 JST.
 Applicants must be currently enrolled in a degree program.
@@ -86,33 +77,36 @@ Required materials: a personal statement and a link to your GitHub repository.
 A team roster is required only if you apply as a team.
 
 Update: The application deadline is April 4, 2027 at 12:00 IST.</textarea>
+            <button type="submit" id="check-button" class="check-button" lang="en">Check <span aria-hidden="true">→</span></button>
+          </div>
 
-      <fieldset class="modes">
-        <legend>How to check</legend>
-        <div class="mode-options">
-          <label class="mode-option"><input type="radio" name="mode" value="rules" checked> Browser rules (default)</label>
-          <label class="mode-option"><input type="radio" name="mode" value="ai"> AI check</label>
-        </div>
-      </fieldset>
+          <fieldset class="modes">
+            <legend>How to check</legend>
+            <div class="mode-options">
+              <label class="mode-option"><input type="radio" name="mode" value="rules" checked> Browser rules (default)</label>
+              <label class="mode-option"><input type="radio" name="mode" value="ai"> AI check</label>
+            </div>
+          </fieldset>
 
-      <div id="key-panel" class="key-panel" hidden>
-        <label for="api-key">Your Anthropic API key</label>
-        <div class="key-field">
-          <input id="api-key" type="password" autocomplete="off" spellcheck="false" aria-describedby="key-hint">
-          <button id="clear-key" type="button" class="example-button">Clear key</button>
-        </div>
-        <p id="key-hint">Your key is stored only for this tab's session.</p>
-      </div>
+          <div id="key-panel" class="key-panel" hidden>
+            <label for="api-key">Your Anthropic API key</label>
+            <div class="key-field">
+              <input id="api-key" type="password" autocomplete="off" spellcheck="false" aria-describedby="key-hint">
+              <button id="clear-key" type="button" class="example-button">Clear key</button>
+            </div>
+            <p id="key-hint">Your key is stored only for this tab's session.</p>
+          </div>
 
-      <div class="form-actions">
-        <div>
-          <p id="rules-privacy" class="privacy"><strong lang="en">Runs on your device · Free</strong><br>Your notice stays on your device.</p>
-          <p id="ai-privacy" class="privacy" hidden><strong lang="en">Sends the notice to Anthropic using your key</strong><br>When you select Check, the full notice goes to Anthropic using your own API key. API charges may apply.</p>
-        </div>
-        <button type="submit" id="check-button" class="check-button" lang="en">Check <span aria-hidden="true">→</span></button>
-      </div>
-      <p id="status" class="status" role="status" aria-live="polite"></p>
-    </form>
+          <div class="form-actions">
+            <div>
+              <p id="rules-privacy" class="privacy"><strong lang="en">Runs on your device · Free</strong><br>Your notice stays on your device.</p>
+              <p id="ai-privacy" class="privacy" hidden><strong lang="en">Sends the notice to Anthropic using your key</strong><br>When you select Check, the full notice goes to Anthropic using your own API key. API charges may apply.</p>
+            </div>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </details>
+    </div>
     <p class="method-note">We show only items with a quote that appears exactly in the notice.</p>
     <noscript>Enable JavaScript to create a checklist.</noscript>
   </main>

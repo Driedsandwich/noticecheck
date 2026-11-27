@@ -8,11 +8,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import jload, jdump, MONTHS
 
 COUNTRIES = ["United States", "Canada", "United Kingdom", "Japan", "Germany", "India", "Brazil", "Kenya", "Singapore", "Australia"]
+AMBIGUOUS_ZONES = ("ist", "cst", "bst")
 TZ_RE = (r"(?:UTC|GMT)[+-][0-9]{1,2}(?::[0-9]{2})?(?![0-9:])|"
          r"[a-z]+(?:/[a-z][a-z_+-]*)+\b|"
          r"(?:Pacific (?:Standard |Daylight )?Time|Eastern (?:Standard |Daylight )?Time|"
          r"Japan Standard Time|India Standard Time|Central European Time|Anywhere on Earth|"
-         r"UTC|GMT|PST|PDT|EST|EDT|JST|IST|CET|CEST|AoE|PT|ET|Z)\b")
+         r"UTC|GMT|PST|PDT|EST|EDT|JST|CET|CEST|AoE|PT|ET|Z|"
+         + "|".join(AMBIGUOUS_ZONES) + r")\b")
 MON = (r"(January|February|March|April|May|June|July|August|September|October|November|December|"
        r"Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.?")
 DATE_RES = [
@@ -42,7 +44,7 @@ ZONE_ALIASES = {
     "eastern standard time": "utc-5:00", "est": "utc-5:00",
     "eastern daylight time": "utc-4:00", "edt": "utc-4:00",
     "japan standard time": "utc+9:00", "jst": "utc+9:00",
-    "india standard time": "utc+5:30", "ist": "utc+5:30",
+    "india standard time": "utc+5:30",
     "central european time": "utc+1:00", "cet": "utc+1:00", "cest": "utc+2:00",
     "anywhere on earth": "utc-12:00", "aoe": "utc-12:00",
 }
@@ -127,7 +129,7 @@ def zone_key(zone):
     return ZONE_ALIASES.get(zone, zone)
 
 def deadline_instant(value, zone):
-    if not value["time"] or not zone:
+    if not value["time"] or not zone or zone in AMBIGUOUS_ZONES:
         return None
     try:
         wall = datetime.fromisoformat(value["date"] + "T" + value["time"])

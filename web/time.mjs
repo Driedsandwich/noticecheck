@@ -1,6 +1,14 @@
 const day = 86_400_000;
 const minute = 60_000;
 const regionalZones = new Map([["pt", "America/Los_Angeles"], ["et", "America/New_York"]]);
+const ambiguousZones = new Map([["IST", " (India / Ireland / Israel)"], ["CST", ""], ["BST", ""]]);
+export const ambiguousZoneAbbreviations = [...ambiguousZones.keys()].join("|");
+
+export function ambiguousZoneWarning(zone) {
+  const abbreviation = typeof zone === "string" ? zone.trim().toUpperCase() : "";
+  const meanings = ambiguousZones.get(abbreviation);
+  return meanings === undefined ? null : `${abbreviation} is ambiguous${meanings}`;
+}
 
 const zoneAliases = new Map(Object.entries({
   "pacific time": "pt", "eastern time": "et", z: "utc", gmt: "utc",
@@ -9,7 +17,7 @@ const zoneAliases = new Map(Object.entries({
   "eastern standard time": "utc-5:00", est: "utc-5:00",
   "eastern daylight time": "utc-4:00", edt: "utc-4:00",
   "japan standard time": "utc+9:00", jst: "utc+9:00",
-  "india standard time": "utc+5:30", ist: "utc+5:30",
+  "india standard time": "utc+5:30",
   "central european time": "utc+1:00", cet: "utc+1:00", cest: "utc+2:00",
   "anywhere on earth": "utc-12:00", aoe: "utc-12:00",
 }));
@@ -70,7 +78,7 @@ export function deadlineInstant({ date, time, timezone }) {
   if (!dateParts || !timeParts) return null;
   const wall = wallTime(...dateParts.slice(1).map(Number), ...timeParts.slice(1).map(Number));
   const zone = zoneKey(timezone);
-  if (wall === null || !zone) return null;
+  if (wall === null || !zone || ambiguousZones.has(zone.toUpperCase())) return null;
   if (zone === "utc") return wall;
   const fixed = /^utc([+-])([0-9]{1,2}):([0-9]{2})$/.exec(zone);
   if (fixed) {

@@ -1,7 +1,7 @@
 import { check, hasQuote } from "./check.mjs";
 import { checkWithAI } from "./anthropic.mjs";
 import { conditionFromQuote, deadlineValue } from "./rules.mjs";
-import { localTime, zoneKey } from "./time.mjs";
+import { ambiguousZoneWarning, localTime, zoneKey } from "./time.mjs";
 
 window.noticecheck = Object.freeze({ check });
 
@@ -11,6 +11,7 @@ const key = get("api-key");
 const status = get("status");
 const results = get("results");
 const form = get("notice-form");
+const editor = get("notice-editor");
 const checkButton = get("check-button");
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const keyName = "noticecheck.anthropic-key";
@@ -89,36 +90,47 @@ function blockquote(text) {
   return quote;
 }
 
-function renderRows(id, items, label, titleFor, badgeFor = () => null) {
+function labeledQuote(text) {
+  const source = element("div");
+  source.append(element("span", "Source quote", "quote-label"), blockquote(text));
+  return source;
+}
+
+function renderRows(id, items, label, titleFor, badgeFor = () => label) {
   const body = get(id);
   body.replaceChildren();
   if (!items.length) {
     const row = body.insertRow();
     const empty = row.insertCell();
-    empty.colSpan = 2;
+    empty.colSpan = 3;
     empty.className = "empty";
-    empty.textContent = "No items with verified quotes.";
+    empty.textContent = `${label} — no items with verified quotes.`;
     return;
   }
   for (const item of items) {
     const row = body.insertRow();
+    const done = element("label", null, "done-box");
     const box = element("input");
     const title = element("strong", titleFor(item), "item-title");
     box.type = "checkbox";
     box.setAttribute("aria-label", `Done (${label}) ${title.textContent}`);
-    row.insertCell().append(box);
+    done.append(box);
+    row.insertCell().append(done);
     const content = row.insertCell();
-    content.append(title);
-    const badge = badgeFor(item);
-    if (badge) content.append(element("span", badge, "badge"));
-    content.append(blockquote(item.quote));
+    content.append(element("span", badgeFor(item), "badge"), title);
+    row.insertCell().append(blockquote(item.quote));
   }
 }
 
 function deliverableBadge(item) {
-  if (item.status !== "conditional") return statusLabels.get(item.status) ?? null;
+  if (item.status !== "conditional") return statusLabels.get(item.status) ?? "Submission";
   const condition = hasQuote(item.quote, item.condition) ? item.condition : conditionFromQuote(item.quote);
   return condition ? `Conditional · ${condition}` : `Conditional · ${item.quote}`;
+}
+
+function deliverableTitle(item) {
+  const title = typeof item.item === "string" && item.item.trim() || "Submission";
+  return title.replace(/^./u, (first) => first.toUpperCase());
 }
 
 function renderDeadlines(deadlines, conflicts) {
@@ -127,7 +139,6 @@ function renderDeadlines(deadlines, conflicts) {
   get("user-zone").textContent = timeZone;
   const deadlineConflicts = conflicts.filter((item) => item.topic === "deadline");
   get("deadline-warning").hidden = deadlineConflicts.length === 0;
-  get("deadline-policy").hidden = deadlineConflicts.length === 0;
 
   const values = [...deadlines];
   for (const conflict of deadlineConflicts) {
@@ -146,20 +157,24 @@ function renderDeadlines(deadlines, conflicts) {
     const original = element("q", deadlineOriginal(item));
     original.dir = "auto";
     source.append("As written ", original);
-    card.append(element("strong", localTime(item, timeZone) ?? "Check the time and time zone in the notice", "local-value"), source);
+    const displayTime = ambiguousZoneWarning(item.timezone) ?? localTime(item, timeZone) ??
+      "Check the time and time zone in the notice";
+    card.append(element("strong", displayTime, "local-value"), source);
     list.append(card);
   }
   if (!list.children.length) list.append(element("li", "No deadlines with verified quotes.", "empty"));
 }
 
 function renderConflicts(conflicts) {
-  get("conflicts").hidden = conflicts.length === 0;
+  const disclosure = get("conflicts");
+  disclosure.hidden = conflicts.length === 0;
+  disclosure.open = false;
   const list = get("conflict-quotes");
   list.replaceChildren();
   for (const item of conflicts) {
     const entry = element("li");
     const label = item.topic === "deadline" ? "Conflicting deadlines" : "Conflicting statements";
-    entry.append(element("strong", label), blockquote(item.quote_a), blockquote(item.quote_b));
+    entry.append(element("strong", label), labeledQuote(item.quote_a), labeledQuote(item.quote_b));
     list.append(entry);
   }
 }
@@ -168,12 +183,14 @@ function render(result) {
   renderDeadlines(result.deadlines, result.conflicts);
   renderRows("deadline-rows", result.deadlines, "Deadline", deadlineOriginal);
   renderRows("eligibility-rows", result.eligibility, "Eligibility", eligibilityTitle);
-  renderRows("deliverable-rows", result.deliverables, "Submission",
-    (item) => typeof item.item === "string" && item.item.trim() ? item.item : "Submission", deliverableBadge);
+  renderRows("deliverable-rows", result.deliverables, "Submission", deliverableTitle, deliverableBadge);
   renderConflicts(result.conflicts);
-  get("dropped").textContent = `Items dropped because quotes could not be verified: ${result.dropped}`;
+  get("dropped").textContent = `Items not shown because the quote was not found in the notice: ${result.dropped}`;
+  editor.open = false;
   results.hidden = false;
-  results.focus();
+  results.focus({ preventScroll: true });
+  const bounds = results.getBoundingClientRect();
+  if (bounds.top < 0 || bounds.bottom > window.innerHeight) results.scrollIntoView();
 }
 
 function resetResults() {
@@ -201,6 +218,9 @@ form.addEventListener("change", (event) => {
 });
 syncMode();
 
+for (const link of document.querySelectorAll('a[href="#notice"]')) {
+  link.addEventListener("click", () => { editor.open = true; });
+}
 notice.addEventListener("input", resetResults);
 get("restore-example").addEventListener("click", () => {
   resetResults();

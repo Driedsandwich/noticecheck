@@ -4,7 +4,7 @@ import test from "node:test";
 import { JSDOM } from "jsdom";
 import { check, verify } from "../web/check.mjs";
 import { checkWithAI, model } from "../web/anthropic.mjs";
-import { deadlineInstant, localTime } from "../web/time.mjs";
+import { ambiguousZoneWarning, deadlineInstant, localTime } from "../web/time.mjs";
 import { promptTemplate } from "../web/prompt.mjs";
 
 const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
@@ -15,7 +15,7 @@ test("required copy in the HTML", (t) => {
   const checks = [
     ["local privacy", /Runs on your device · Free<\/strong><br>Your notice stays on your device\./],
     ["default reading", /Browser rules \(default\)/],
-    ["conflict policy", /Both deadlines appear in the notice\. An update may replace an earlier deadline\. NoticeCheck cannot tell which deadline applies\. Ask the organizer\./],
+    ["conflict policy", /Both deadlines appear in the notice\. An update may replace an earlier deadline\. NoticeCheck cannot tell which deadline applies\. Ask the organizer which deadline applies\./],
     ["agent entry", /href="\.\/agents\.html"[^>]*>For AI agents/],
   ];
   const matched = checks.filter(([, pattern]) => pattern.test(html));
@@ -78,6 +78,15 @@ test("rules distinguish actual deadlines from announcements and equivalent times
   ].join("\n")).conflicts.length, 0);
   assert.deepEqual(result.deliverables.map(({ condition }) => condition), ["if you apply as a team", "If you are under 18"]);
   assert.equal(result.dropped, 0);
+  for (const zone of ["IST", "CST", "BST"]) {
+    const ambiguous = check([
+      `The deadline is April 4, 2027 at 12:00 ${zone}.`,
+      "The deadline is April 4, 2027 at 12:00 GMT+5:30.",
+    ].join("\n"));
+    assert.equal(ambiguous.deadlines[0].timezone, zone);
+    assert.match(ambiguous.deadlines[0].original, new RegExp(`12:00 ${zone}$`));
+    assert.equal(ambiguous.conflicts.length, 1);
+  }
 });
 
 test("Intl handles regional DST, fixed offsets, date changes, and ambiguous or missing times", () => {
@@ -87,6 +96,11 @@ test("Intl handles regional DST, fixed offsets, date changes, and ambiguous or m
   assert.equal(iso("2027-01-04", "12:00", "PT"), "2027-01-04T20:00:00.000Z");
   assert.equal(iso("2027-04-04", "12:00", "PST"), "2027-04-04T20:00:00.000Z");
   assert.equal(iso("2027-04-04", "12:00", "GMT+5:30"), "2027-04-04T06:30:00.000Z");
+  assert.equal(iso("2027-04-04", "12:00", "India Standard Time"), "2027-04-04T06:30:00.000Z");
+  for (const abbreviation of ["ist", "CST", "BST"]) {
+    assert.equal(deadlineInstant(input("2027-04-04", "12:00", abbreviation)), null);
+    assert.match(ambiguousZoneWarning(abbreviation), new RegExp(`^${abbreviation.toUpperCase()} is ambiguous`));
+  }
   assert.equal(iso("2027-04-04", "12:00", "Europe/Paris"), "2027-04-04T10:00:00.000Z");
   assert.equal(iso("2027-04-04", "23:59", "AoE"), "2027-04-05T11:59:00.000Z");
   assert.match(localTime(input("2027-04-04", "23:59", "AoE"), "Asia/Tokyo"), /5 April 2027.*20:59/);
@@ -152,6 +166,7 @@ test("page starts with an example, then shows verified results and empty Done bo
   try {
     await import("../web/app.mjs");
     assert.equal(get("results").hidden, true);
+    assert.equal(get("notice-editor").open, true);
     assert.equal(document.querySelectorAll("tbody tr").length, 0);
     assert.equal(get("rules-privacy").hidden, false);
     assert.equal(get("ai-privacy").hidden, true);
@@ -161,11 +176,20 @@ test("page starts with an example, then shows verified results and empty Done bo
     assert.equal(requests, 0);
     assert.equal(get("results").hidden, false);
     assert.equal(document.activeElement, get("results"));
+    assert.equal(get("notice-editor").open, false);
     assert.equal(get("deadline-warning").hidden, false);
+    assert.equal(get("results").firstElementChild, get("deadline-warning"));
     assert.equal(get("local-deadlines").children.length, 2);
     assert.match(get("local-deadlines").textContent, /12:00 JST.*12:00 IST/);
-    assert.match(get("dropped").textContent, /Items dropped because quotes could not be verified: 0$/);
+    assert.equal(get("local-deadlines").lastElementChild.querySelector(".local-value").textContent,
+      "IST is ambiguous (India / Ireland / Israel)");
+    assert.equal(get("dropped").textContent, "Items not shown because the quote was not found in the notice: 0");
+    assert.equal(get("results").querySelectorAll("table").length, 1);
+    assert.equal(get("checklists").querySelector("thead .quote-label").textContent, "Source quote");
+    assert.equal(get("deadline-rows").querySelector(".badge").textContent, "Deadline");
+    assert.match(get("results").textContent, /Done boxes start unchecked and are not saved\./);
     assert.match(get("deliverable-rows").textContent, /Conditional · if you apply as a team/);
+    assert.match(get("deliverable-rows").textContent, /Personal statement/);
     const boxes = [...document.querySelectorAll("tbody input[type=checkbox]")];
     assert.ok(boxes.length > 0);
     assert.ok(boxes.every((box) => !box.checked && box.getAttribute("aria-label")?.startsWith("Done")));
@@ -173,6 +197,11 @@ test("page starts with an example, then shows verified results and empty Done bo
     assert.equal(boxes[0].checked, true);
     assert.equal(boxes[1].checked, false);
 
+    get("results").querySelector('a[href="#notice"]').click();
+    assert.equal(get("notice-editor").open, true);
+    fire(form, "submit");
+    assert.equal(get("checklists").querySelector("input[type=checkbox]").checked, false);
+    get("notice-editor").querySelector("summary").click();
     const ai = form.querySelector('[value="ai"]');
     ai.click();
     assert.equal(get("results").hidden, true);
@@ -190,7 +219,7 @@ test("page starts with an example, then shows verified results and empty Done bo
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(requests, 1);
     assert.equal(get("results").hidden, false);
-    assert.match(get("dropped").textContent, /Items dropped because quotes could not be verified: 1$/);
+    assert.equal(get("dropped").textContent, "Items not shown because the quote was not found in the notice: 1");
     get("clear-key").click();
     assert.equal(window.sessionStorage.length, 0);
     assert.equal(get("results").hidden, true);

@@ -1,4 +1,4 @@
-import { deadlineInstant, zoneKey } from "./time.mjs";
+import { ambiguousZoneAbbreviations, deadlineInstant, zoneKey } from "./time.mjs";
 
 // Keep the output schema and extraction rules in sync with baseline.py.
 const countries = ["United States", "Canada", "United Kingdom", "Japan", "Germany", "India", "Brazil", "Kenya", "Singapore", "Australia"];
@@ -6,7 +6,7 @@ const monthNames = "january february march april may june july august september 
 const months = new Map(monthNames.flatMap((month, i) => [[month, i + 1], [month.slice(0, 3), i + 1]]));
 months.set("sept", 9);
 
-const zone = String.raw`(?:UTC|GMT)[+-][0-9]{1,2}(?::[0-9]{2})?(?![0-9:])|[a-z]+(?:/[a-z][a-z_+-]*)+\b|(?:Pacific (?:Standard |Daylight )?Time|Eastern (?:Standard |Daylight )?Time|Japan Standard Time|India Standard Time|Central European Time|Anywhere on Earth|UTC|GMT|PST|PDT|EST|EDT|JST|IST|CET|CEST|AoE|PT|ET|Z)\b`;
+const zone = String.raw`(?:UTC|GMT)[+-][0-9]{1,2}(?::[0-9]{2})?(?![0-9:])|[a-z]+(?:/[a-z][a-z_+-]*)+\b|(?:Pacific (?:Standard |Daylight )?Time|Eastern (?:Standard |Daylight )?Time|Japan Standard Time|India Standard Time|Central European Time|Anywhere on Earth|UTC|GMT|PST|PDT|EST|EDT|JST|CET|CEST|AoE|PT|ET|Z|${ambiguousZoneAbbreviations})\b`;
 const month = String.raw`(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.?`;
 const dates = [
   [/\b([0-9]{4})-([0-9]{2})-([0-9]{2})\b/, ([, y, m, d]) => [y, m, d]],
