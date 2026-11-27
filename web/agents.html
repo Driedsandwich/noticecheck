@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>For AI agents — NoticeCheck</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./"><span class="mark" aria-hidden="true">✓</span> NoticeCheck</a>
+      <a class="agent-link" href="./">確かめ表へ <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell agent-page">
+    <section class="intro">
+      <h1 lang="en">For AI agents</h1>
+      <p>募集案内の文を渡すと、原文で確認できた締切・資格・提出物・食い違いが返ります。</p>
+    </section>
+    <section class="input-panel">
+      <h2>CLI</h2>
+      <p>リポジトリのルートで Python パッケージを導入します。ファイルまたは標準入力を渡すと、標準出力に JSON が返ります。</p>
+      <pre><code>python3 -m pip install .
+noticecheck check notice.txt
+noticecheck check - &lt; notice.txt</code></pre>
+      <p>既定では端末の中で読み取ります。認証済みの Claude CLI がある場合、<code>--llm</code> を指定すると案内の全文を送って Haiku で読み取ります。</p>
+      <pre><code>noticecheck check --llm notice.txt</code></pre>
+    </section>
+    <section class="input-panel">
+      <h2>MCP</h2>
+      <p>公式の MCP パッケージを一緒に導入し、クライアントから <code>noticecheck-mcp</code> を stdio で起動します。案内の全文を文字列引数 <code>text</code> に渡して <code>check_notice</code> を呼びます。</p>
+      <pre><code>python3 -m pip install '.[mcp]'</code></pre>
+      <pre><code>{
+  "mcpServers": {
+    "noticecheck": { "command": "noticecheck-mcp", "args": [] }
+  }
+}</code></pre>
+    </section>
+    <section class="input-panel">
+      <h2>ブラウザ</h2>
+      <p>確かめ表のページが読み込まれた後、ページ内の JavaScript で呼びます。ブラウザの決まりで読み取ります。</p>
+      <pre><code>const result = window.noticecheck.check(text);</code></pre>
+      <p>結果には <code>deadlines</code>、<code>eligibility</code>、<code>deliverables</code>、<code>conflicts</code>、引用を確認できずに外した数の <code>dropped</code> が入ります。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner"><span>NoticeCheck</span><a href="./THIRD_PARTY_NOTICES.txt" lang="en">Third-party notices</a></div>
+  </footer>
+</body>
+</html>

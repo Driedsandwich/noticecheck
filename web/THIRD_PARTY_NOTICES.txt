@@ -1,0 +1,6 @@
+NoticeCheck Web prototype
+
+No third-party libraries, webfonts, or bundled dependencies are distributed with this page.
+The browser uses built-in JavaScript and Intl APIs. The optional Anthropic API does
+not add a client library to the page. The Python MCP dependency is installed
+separately and is not distributed with the Web prototype.

@@ -8,24 +8,28 @@ from common import jload, jdump, contains_ws
 
 SECTIONS = ("deadlines", "eligibility", "deliverables", "conflicts")
 
-def verify_entry(entry, text):
+def verify_entry(entry, text, *, exact=False):
     """entry: 1 案内分の返り。戻り: (落とした後の entry, {section: [全項目数, 引用ありの数]})"""
     out = {"id": entry.get("id")}
     stat = {}
     for sec in SECTIONS:
         items = entry.get(sec)
-        items = [x for x in items if isinstance(x, dict)] if isinstance(items, list) else []
+        items = items if isinstance(items, list) else []
+        if not exact:
+            items = [item for item in items if isinstance(item, dict)]
+        fields = ("quote_a", "quote_b") if sec == "conflicts" else ("quote",)
         keep = []
         for it in items:
-            if sec == "conflicts":
-                ok = contains_ws(text, str(it.get("quote_a") or "")) and contains_ws(text, str(it.get("quote_b") or ""))
-            else:
-                ok = contains_ws(text, str(it.get("quote") or ""))
-            if ok:
+            if isinstance(it, dict) and all(quote_exists(text, it.get(field), exact) for field in fields):
                 keep.append(it)
         out[sec] = keep
         stat[sec] = [len(items), len(keep)]
     return out, stat
+
+def quote_exists(text, quote, exact):
+    if exact:
+        return isinstance(quote, str) and bool(quote.strip()) and quote in text
+    return contains_ws(text, str(quote or ""))
 
 def verify_all(raw, notices):
     """raw: {id: entry}。返りに無い案内は空の抽出として残す (落とさない)。"""

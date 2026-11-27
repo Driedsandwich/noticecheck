@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noticecheck"
+version = "0.1.0"
+description = "Build a quote-verified checklist from an application notice"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+mcp = ["mcp>=1,<2"]
+
+[project.scripts]
+noticecheck = "noticecheck.cli:main"
+noticecheck-mcp = "noticecheck.mcp_server:main"
+
+[tool.setuptools]
+packages = ["noticecheck"]
+py-modules = ["baseline", "common", "verify_quotes", "extract_llm"]
+
+[tool.setuptools.package-data]
+noticecheck = ["prompt.txt"]

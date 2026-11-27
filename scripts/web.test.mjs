@@ -1,0 +1,202 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { JSDOM } from "jsdom";
+import { check, verify } from "../web/check.mjs";
+import { checkWithAI, model } from "../web/anthropic.mjs";
+import { deadlineInstant, localTime } from "../web/time.mjs";
+import { promptTemplate } from "../web/prompt.mjs";
+
+const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
+const html = read("../web/index.html");
+const agentsHtml = read("../web/agents.html");
+
+test("required copy in the HTML", (t) => {
+  const checks = [
+    ["local privacy", /案内の文を外へ送りません/],
+    ["default reading", /ブラウザの決まり（既定）/],
+    ["conflict policy", /どちらが有効かは NoticeCheck では判断できません。追補が前の文を置き換えることもあるので、主催者に確認/],
+    ["agent entry", /href="\.\/agents\.html"[^>]*>For AI agents/],
+  ];
+  const matched = checks.filter(([, pattern]) => pattern.test(html));
+  t.diagnostic(`Required HTML copy: ${matched.length}/${checks.length}`);
+  assert.deepEqual(matched, checks);
+});
+
+test("agent tools and third-party notices are discoverable", () => {
+  assert.match(agentsHtml, /noticecheck check notice\.txt/);
+  assert.match(agentsHtml, /stdio/);
+  assert.match(agentsHtml, /check_notice/);
+  assert.match(agentsHtml, /window\.noticecheck\.check\(text\)/);
+  for (const page of [html, agentsHtml]) {
+    assert.equal([...page.matchAll(/href="\.\/THIRD_PARTY_NOTICES\.txt"/g)].length, 1);
+  }
+  assert.ok(read("../web/THIRD_PARTY_NOTICES.txt").trim());
+});
+
+test("quoted entries and both sides of a conflict must match character for character", () => {
+  const text = "One  quote. Another quote.";
+  const raw = {
+    deadlines: [{ quote: "One  quote." }, { quote: "One quote." }],
+    eligibility: [{ quote: "one  quote." }, { quote: " " }],
+    deliverables: [null],
+    conflicts: [
+      { quote_a: "One  quote.", quote_b: "Another quote." },
+      { quote_a: "One  quote.", quote_b: "Invented quote." },
+    ],
+  };
+  const checked = verify(raw, text);
+  assert.deepEqual(checked.deadlines, [raw.deadlines[0]]);
+  assert.deepEqual(checked.eligibility, []);
+  assert.deepEqual(checked.deliverables, []);
+  assert.deepEqual(checked.conflicts, [raw.conflicts[0]]);
+  assert.equal(checked.dropped, 5);
+});
+
+test("rules distinguish actual deadlines from announcements and equivalent times", () => {
+  const text = [
+    "Decisions will be sent on May 3, 2027, after the deadline.",
+    "Two weeks after the deadline, results will be sent on May 6, 2027.",
+    "The application deadline is April 4, 2027 at noon.",
+    "Submit your entry before April 4, 2027, 12:00 JST (equivalent to 03:00 UTC on April 4, 2027).",
+    "Update: The deadline is April 4, 2027 at 12:00 IST.",
+    "Reminder: Applications still close on April 4, 2027, 12:00 UTC+09:00.",
+    "A team roster is required only if you apply as a team.",
+    "If you are under 18, you must also submit a parental consent form.",
+  ].join("\n");
+  const result = check(text);
+  assert.deepEqual(result.deadlines.map(({ date, time, timezone }) => [date, time, timezone]), [
+    ["2027-04-04", null, null],
+    ["2027-04-04", "12:00", "JST"],
+    ["2027-04-04", "12:00", "IST"],
+    ["2027-04-04", "12:00", "UTC+09:00"],
+  ]);
+  assert.equal(result.conflicts.length, 2);
+  assert.equal(check([
+    "The application deadline is April 4, 2027 at 12:00 PT.",
+    "The deadline is April 4, 2027 at 19:00 UTC.",
+  ].join("\n")).conflicts.length, 0);
+  assert.deepEqual(result.deliverables.map(({ condition }) => condition), ["if you apply as a team", "If you are under 18"]);
+  assert.equal(result.dropped, 0);
+});
+
+test("Intl handles regional DST, fixed offsets, date changes, and ambiguous or missing times", () => {
+  const input = (date, time, timezone) => ({ date, time, timezone });
+  const iso = (...args) => new Date(deadlineInstant(input(...args))).toISOString();
+  assert.equal(iso("2027-04-04", "12:00", "PT"), "2027-04-04T19:00:00.000Z");
+  assert.equal(iso("2027-01-04", "12:00", "PT"), "2027-01-04T20:00:00.000Z");
+  assert.equal(iso("2027-04-04", "12:00", "PST"), "2027-04-04T20:00:00.000Z");
+  assert.equal(iso("2027-04-04", "12:00", "GMT+5:30"), "2027-04-04T06:30:00.000Z");
+  assert.equal(iso("2027-04-04", "12:00", "Europe/Paris"), "2027-04-04T10:00:00.000Z");
+  assert.equal(iso("2027-04-04", "23:59", "AoE"), "2027-04-05T11:59:00.000Z");
+  assert.match(localTime(input("2027-04-04", "23:59", "AoE"), "Asia/Tokyo"), /4月5日.*20:59/);
+  assert.equal(deadlineInstant(input("2027-11-07", "01:30", "ET")), null);
+  assert.equal(deadlineInstant(input("2027-03-14", "02:30", "ET")), null);
+  assert.equal(deadlineInstant(input("2027-04-04", "12:00", null)), null);
+  assert.equal(deadlineInstant(input("2027-02-31", "12:00", "UTC")), null);
+});
+
+test("AI requires a key, uses the original prompt, and verifies the simulated reply locally", async () => {
+  const originalPrompt = read("../prompt.txt");
+  assert.equal(promptTemplate, originalPrompt);
+  assert.equal(read("../noticecheck/prompt.txt"), originalPrompt);
+  const source = "Applicants must submit a resume.";
+  const fakeReply = [{
+    id: "notice", deadlines: [], eligibility: [],
+    deliverables: [{ item: "resume", quote: source }, { item: "portfolio", quote: "Submit a portfolio." }],
+    conflicts: [],
+  }];
+  let requests = 0;
+  const request = async (url, options) => {
+    requests++;
+    assert.equal(url, "https://api.anthropic.com/v1/messages");
+    assert.equal(options.headers["x-api-key"], "test-key");
+    assert.equal(options.headers["anthropic-dangerous-direct-browser-access"], "true");
+    const payload = JSON.parse(options.body);
+    assert.equal(payload.model, model);
+    assert.equal(payload.messages[0].content, originalPrompt.replace("{N}", "1") + "\n\n=== NOTICE notice ===\n" + source);
+    return { ok: true, json: async () => ({ content: [{ type: "text", text: JSON.stringify(fakeReply) }] }) };
+  };
+  await assert.rejects(checkWithAI(source, "", { request }), /API キー/);
+  assert.equal(requests, 0);
+  const result = await checkWithAI(source, "test-key", { request });
+  assert.deepEqual(result.deliverables, [fakeReply[0].deliverables[0]]);
+  assert.equal(result.dropped, 1);
+  assert.equal(requests, 1);
+});
+
+test("page starts with an example, then shows verified results and empty Done boxes", async () => {
+  const { window } = new JSDOM(html, { url: "https://noticecheck.example/" });
+  const { document } = window;
+  const get = (id) => document.getElementById(id);
+  const form = get("notice-form");
+  const notice = get("notice");
+  const apiKey = get("api-key");
+  let requests = 0;
+  const replaceGlobals = {
+    window, document, sessionStorage: window.sessionStorage,
+    fetch: async () => {
+      requests++;
+      const reply = [{
+        id: "notice", deadlines: [], eligibility: [], deliverables: [{ quote: "missing" }], conflicts: [],
+      }];
+      return { ok: true, json: async () => ({ content: [{ type: "text", text: JSON.stringify(reply) }] }) };
+    },
+  };
+  const previous = new Map();
+  for (const [name, value] of Object.entries(replaceGlobals)) {
+    previous.set(name, Object.getOwnPropertyDescriptor(globalThis, name));
+    Object.defineProperty(globalThis, name, { value, configurable: true });
+  }
+  const fire = (node, type) => node.dispatchEvent(new window.Event(type, { bubbles: true, cancelable: true }));
+  try {
+    await import("../web/app.mjs");
+    assert.equal(get("results").hidden, true);
+    assert.equal(document.querySelectorAll("tbody tr").length, 0);
+    assert.equal(get("rules-privacy").hidden, false);
+    assert.equal(get("ai-privacy").hidden, true);
+    assert.match(notice.value, /Community Data Hackathon/);
+    assert.deepEqual(window.noticecheck.check(notice.value), check(notice.value));
+    fire(form, "submit");
+    assert.equal(requests, 0);
+    assert.equal(get("results").hidden, false);
+    assert.equal(document.activeElement, get("results"));
+    assert.equal(get("deadline-warning").hidden, false);
+    assert.equal(get("local-deadlines").children.length, 2);
+    assert.match(get("local-deadlines").textContent, /12:00 JST.*12:00 IST/);
+    assert.match(get("dropped").textContent, /0 件/);
+    assert.match(get("deliverable-rows").textContent, /条件つき · if you apply as a team/);
+    const boxes = [...document.querySelectorAll("tbody input[type=checkbox]")];
+    assert.ok(boxes.length > 0);
+    assert.ok(boxes.every((box) => !box.checked && box.getAttribute("aria-label")?.startsWith("済み")));
+    boxes[0].click();
+    assert.equal(boxes[0].checked, true);
+    assert.equal(boxes[1].checked, false);
+
+    const ai = form.querySelector('[value="ai"]');
+    ai.click();
+    assert.equal(get("results").hidden, true);
+    assert.equal(get("rules-privacy").hidden, true);
+    assert.equal(get("ai-privacy").hidden, false);
+    assert.equal(apiKey.required, true);
+    assert.equal(requests, 0);
+    apiKey.value = "test-key";
+    fire(apiKey, "input");
+    assert.equal(window.sessionStorage.getItem("noticecheck.anthropic-key"), "test-key");
+    assert.equal(window.localStorage.length, 0);
+    fire(form, "submit");
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(requests, 1);
+    assert.equal(get("results").hidden, false);
+    assert.match(get("dropped").textContent, /1 件/);
+    get("clear-key").click();
+    assert.equal(window.sessionStorage.length, 0);
+    assert.equal(get("results").hidden, true);
+  } finally {
+    for (const [name, descriptor] of previous) {
+      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+      else delete globalThis[name];
+    }
+    window.close();
+  }
+});

@@ -2,3 +2,6 @@ __pycache__/
 .cache/
 node_modules/
 .venv/
+build/
+*.egg-info/
+baseline_revised_out_*.json

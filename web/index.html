@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="募集案内から、締切・資格・提出物を原文の引用つきで確かめる。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.anthropic.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>NoticeCheck — 募集案内の確かめ表</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#notice">案内の入力へ</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./"><span class="mark" aria-hidden="true">✓</span> NoticeCheck</a>
+      <a class="agent-link" href="./agents.html" lang="en">For AI agents <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">募集案内の確かめ表</h1>
+      <p>募集の案内から、締切・資格・提出物を、原文の引用つきで確かめる。</p>
+    </section>
+
+    <section id="results" aria-labelledby="results-title" tabindex="-1" hidden>
+      <div class="deadline-band">
+        <div class="section-heading">
+          <div>
+            <h2 id="results-title">自分の時間帯の締切</h2>
+            <p id="user-zone" class="zone"></p>
+          </div>
+          <span id="deadline-warning" class="badge warning" hidden>⚠ 締切の食い違い</span>
+        </div>
+        <p id="deadline-policy" class="warning-copy" hidden>案内に両方の締切があります。どちらが有効かは NoticeCheck では判断できません。追補が前の文を置き換えることもあるので、主催者に確認してください。</p>
+        <ul id="local-deadlines" class="local-deadlines" aria-label="自分の時間帯と案内の表記"></ul>
+      </div>
+
+      <div class="checklist-heading">
+        <h2>確かめ表</h2>
+        <p>「済み」は自分が済ませた印です。最初は空欄です。</p>
+      </div>
+      <div class="checklists" id="checklists">
+        <table aria-label="締切の確かめ表">
+          <caption>締切</caption>
+          <thead><tr><th scope="col">済み</th><th scope="col">項目と原文の引用</th></tr></thead>
+          <tbody id="deadline-rows"></tbody>
+        </table>
+        <table aria-label="資格の確かめ表">
+          <caption>資格</caption>
+          <thead><tr><th scope="col">済み</th><th scope="col">項目と原文の引用</th></tr></thead>
+          <tbody id="eligibility-rows"></tbody>
+        </table>
+        <table aria-label="提出物の確かめ表">
+          <caption>提出物</caption>
+          <thead><tr><th scope="col">済み</th><th scope="col">項目と原文の引用</th></tr></thead>
+          <tbody id="deliverable-rows"></tbody>
+        </table>
+      </div>
+
+      <section class="conflicts" id="conflicts" aria-labelledby="conflicts-title" hidden>
+        <h3 id="conflicts-title">食い違いの原文</h3>
+        <p>どの記述が有効かは主催者に確認してください。</p>
+        <ul id="conflict-quotes"></ul>
+      </section>
+      <p class="results-note">引用が案内の文にそのままある項目だけを出します（無い項目は出しません）。<span id="dropped"></span></p>
+      <a class="quiet-link" href="#notice">案内を貼り替える ↓</a>
+    </section>
+
+    <form class="input-panel" id="notice-form">
+      <div class="section-heading input-heading">
+        <div>
+          <h2><label for="notice">募集案内を貼る</label></h2>
+          <p id="notice-hint">下の例を試すか、案内の文に貼り替えて Check を押してください。</p>
+        </div>
+        <button class="example-button" id="restore-example" type="button">例に戻す</button>
+      </div>
+      <textarea id="notice" rows="9" spellcheck="false" aria-describedby="notice-hint" required>Community Data Hackathon
+
+The application deadline is April 4, 2027 at 12:00 JST.
+Applicants must be currently enrolled in a degree program.
+Applicants from any country may apply.
+
+Required materials: a personal statement and a link to your GitHub repository.
+A team roster is required only if you apply as a team.
+
+Update: The application deadline is April 4, 2027 at 12:00 IST.</textarea>
+
+      <fieldset class="modes">
+        <legend>読み取り方法</legend>
+        <div class="mode-options">
+          <label class="mode-option"><input type="radio" name="mode" value="rules" checked> ブラウザの決まり（既定）</label>
+          <label class="mode-option"><input type="radio" name="mode" value="ai"> AI の読み取り</label>
+        </div>
+      </fieldset>
+
+      <div id="key-panel" class="key-panel" hidden>
+        <label for="api-key">自分の Anthropic API キー</label>
+        <div class="key-field">
+          <input id="api-key" type="password" autocomplete="off" spellcheck="false" aria-describedby="key-hint">
+          <button id="clear-key" type="button" class="example-button">キーを消す</button>
+        </div>
+        <p id="key-hint">キーはこのタブのセッションにだけ保存します。</p>
+      </div>
+
+      <div class="form-actions">
+        <div>
+          <p id="rules-privacy" class="privacy"><strong lang="en">Runs on your device · Free</strong><br>既定の読み取りでは、案内の文を外へ送りません。</p>
+          <p id="ai-privacy" class="privacy" hidden><strong lang="en">Sends the notice to Anthropic using your key</strong><br>Check を押すと、あなたのキーで案内の全文を Anthropic へ送ります。API の利用料金がかかる場合があります。</p>
+        </div>
+        <button type="submit" id="check-button" class="check-button" lang="en">Check <span aria-hidden="true">→</span></button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="method-note">引用が案内の文にそのままある項目だけを出します（無い項目は出しません）。</p>
+    <noscript>確かめ表を作るには JavaScript を有効にしてください。</noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner"><span>NoticeCheck</span><a href="./THIRD_PARTY_NOTICES.txt" lang="en">Third-party notices</a></div>
+  </footer>
+</body>
+</html>

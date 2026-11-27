@@ -1,0 +1,28 @@
+You help students read announcements (scholarships, hackathons, training programs, fellowships, grants) without missing the deadline, the eligibility rules, or the materials to submit.
+
+Below are {N} announcements. Each starts with a line "=== NOTICE <id> ===". For EACH announcement, extract a checklist and return it as JSON.
+
+Rules:
+- Quotes must be copied from that announcement's text exactly, character for character. Do not paraphrase, shorten with "...", or fix typos. A quote is one sentence or a short span of one sentence. If something is not in the announcement, do not write it.
+- Use only the text of that announcement. Do not guess missing information.
+- Return ONLY a JSON array (no markdown fences, no commentary), one object per announcement, in the same order, with this shape:
+
+{
+ "id": "<the id from the header>",
+ "deadlines": [ {"date": "YYYY-MM-DD", "time": "HH:MM" (24-hour) or null, "timezone": "<exactly as written, e.g. PT, UTC, GMT+9, AoE> or null", "what": "what must be done by then", "quote": "<exact text>"} ],
+ "eligibility": [
+   {"category": "age", "age_min": <integer or null>, "age_max": <integer or null>, "quote": "<exact text>"},
+   {"category": "student_status", "value": "<one of: enrolled_degree | undergrad_only | students_or_recent_grads | no_requirement | other>", "quote": "<exact text>"},
+   {"category": "country", "mode": "<one of: only | except | worldwide>", "countries": ["<country names>"], "quote": "<exact text>"},
+   {"category": "exception", "value": "<short description>", "quote": "<exact text>"}
+ ],
+ "deliverables": [ {"item": "<short name>", "status": "<required | optional | conditional>", "condition": "<the condition as written, or null>", "quote": "<exact text>"} ],
+ "conflicts": [ {"topic": "<deadline | eligibility | deliverable | other>", "description": "<what differs>", "quote_a": "<exact text>", "quote_b": "<exact text>"} ]
+}
+
+Definitions:
+- deadlines: only dates by which the applicant must submit, register, or otherwise act. Do not list dates of announcements of results, program start, events or information sessions.
+- If the announcement gives the deadline more than once with different values (for example the main text and a later update or correction), list EACH value as its own deadline entry and also add one conflicts entry quoting both sentences. If a later sentence only repeats the same deadline, it is not a conflict. Something that changes a date other than the deadline is not a conflict either.
+- eligibility: one "age" entry only if an age limit is stated (age_min / age_max as integers, null if absent). One "student_status" entry. One "country" entry: mode "only" = limited to the listed countries, "except" = open worldwide except the listed countries, "worldwide" = open to all countries with an empty list. One "exception" entry for each sentence that adds an extra eligible group, an exclusion, or an exemption.
+- deliverables: each item the applicant must or may submit. "required" = must always be submitted; "optional" = not required; "conditional" = required only if some condition holds (write the condition in "condition").
+- conflicts: report one only when the announcement gives two different values for the same item (for example two different deadlines). A rule plus an exception or an extra eligible group written as an exception is NOT a conflict (put it under eligibility "exception"). [] when there is nothing contradictory.

@@ -5,6 +5,7 @@
 呼び出しの記録は calls.jsonl (timeout・失敗も 1 回に数える)。cache の鍵は 頼み文+束の中身 の sha256。
 """
 import argparse, json, os, re, subprocess, sys, time
+from importlib.resources import files
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import P, jload, jdump, sha
 
@@ -25,8 +26,11 @@ def append_jsonl(name, obj):
     with open(P(name), "a", encoding="utf-8") as f:
         f.write(json.dumps(obj, ensure_ascii=False) + "\n")
 
+def prompt_template():
+    return files("noticecheck").joinpath("prompt.txt").read_text(encoding="utf-8")
+
 def build_prompt(batch):
-    tmpl = open(P("prompt.txt"), encoding="utf-8").read().replace("{N}", str(len(batch)))
+    tmpl = prompt_template().replace("{N}", str(len(batch)))
     body = "\n\n".join("=== NOTICE %s ===\n%s" % (n["id"], n["text"]) for n in batch)
     return tmpl + "\n\n" + body
 
@@ -47,7 +51,7 @@ def parse_reply(raw, ids):
             return None, "json_unreadable"
     if isinstance(obj, dict) and isinstance(obj.get("notices"), list):
         obj = obj["notices"]
-    if not isinstance(obj, list) or not all(isinstance(x, dict) and "id" in x for x in obj):
+    if not isinstance(obj, list) or not all(isinstance(x, dict) and isinstance(x.get("id"), str) for x in obj):
         return None, "bad_shape"
     got = [x["id"] for x in obj]
     if sorted(got) != sorted(ids) or len(set(got)) != len(got):
@@ -84,7 +88,7 @@ def run_set(sname, lo, hi):
     notices = jload("notices_%s.json" % sname)
     batches = [notices[i:i + BATCH] for i in range(0, len(notices), BATCH)]
     cache = {c["key"]: c for c in read_jsonl("cache.jsonl")}
-    pv = sha(open(P("prompt.txt"), encoding="utf-8").read())[:12]
+    pv = sha(prompt_template())[:12]
     results = {}
     stats = {"batches": 0, "calls_made": 0, "retries": 0, "broken_final": 0}
     for bi, batch in enumerate(batches):
