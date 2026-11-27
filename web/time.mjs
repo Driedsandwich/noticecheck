@@ -86,7 +86,7 @@ export function deadlineInstant({ date, time, timezone }) {
 export function localTime(deadline, timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone) {
   const instant = deadlineInstant(deadline);
   if (instant === null) return null;
-  return new Intl.DateTimeFormat("ja-JP", {
+  return new Intl.DateTimeFormat("en-GB", {
     timeZone, dateStyle: "full", timeStyle: "short", hourCycle: "h23",
   }).format(instant);
 }

@@ -13,20 +13,20 @@ export function parseChecklist(text) {
   } catch {
     const start = body.indexOf("[");
     const end = body.lastIndexOf("]");
-    if (start < 0 || end < start) throw new Error("AI の回答を JSON として読めませんでした。");
+    if (start < 0 || end < start) throw new Error("Could not read the AI reply as JSON.");
     parsed = JSON.parse(body.slice(start, end + 1));
   }
   const entries = Array.isArray(parsed) ? parsed : parsed?.notices;
   const result = entries?.[0];
   if (!Array.isArray(entries) || entries.length !== 1 || result?.id !== noticeId ||
       !sections.every((section) => Array.isArray(result[section]))) {
-    throw new Error("AI の回答に確かめ表の形式が見つかりませんでした。");
+    throw new Error("The AI reply did not contain a valid checklist.");
   }
   return result;
 }
 
 export async function checkWithAI(text, key, { signal, request = fetch } = {}) {
-  if (!key?.trim()) throw new Error("Anthropic の API キーを入力してください。");
+  if (!key?.trim()) throw new Error("Enter your Anthropic API key.");
   const prompt = promptTemplate.replace("{N}", "1") + "\n\n=== NOTICE " + noticeId + " ===\n" + text;
   const response = await request("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -43,13 +43,13 @@ export async function checkWithAI(text, key, { signal, request = fetch } = {}) {
   });
   if (!response.ok) {
     if (response.status === 401 || response.status === 403) {
-      throw new Error("Anthropic の API キーとモデルへのアクセスを確認してください。");
+      throw new Error("Check your Anthropic API key and model access.");
     }
-    throw new Error(`Anthropic がエラーを返しました（HTTP ${response.status}）。`);
+    throw new Error(`Anthropic returned an error (HTTP ${response.status}).`);
   }
   const reply = await response.json();
-  if (reply.stop_reason === "max_tokens") throw new Error("AI の回答が途中で切れました。");
+  if (reply.stop_reason === "max_tokens") throw new Error("The AI reply was cut off.");
   const answer = reply.content?.filter((part) => part.type === "text").map((part) => part.text).join("\n");
-  if (!answer) throw new Error("AI から読み取れる回答がありませんでした。");
+  if (!answer) throw new Error("The AI did not return a readable reply.");
   return verify(parseChecklist(answer), text);
 }

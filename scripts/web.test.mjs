@@ -13,9 +13,9 @@ const agentsHtml = read("../web/agents.html");
 
 test("required copy in the HTML", (t) => {
   const checks = [
-    ["local privacy", /案内の文を外へ送りません/],
-    ["default reading", /ブラウザの決まり（既定）/],
-    ["conflict policy", /どちらが有効かは NoticeCheck では判断できません。追補が前の文を置き換えることもあるので、主催者に確認/],
+    ["local privacy", /Runs on your device · Free<\/strong><br>Your notice stays on your device\./],
+    ["default reading", /Browser rules \(default\)/],
+    ["conflict policy", /Both deadlines appear in the notice\. An update may replace an earlier deadline\. NoticeCheck cannot tell which deadline applies\. Ask the organizer\./],
     ["agent entry", /href="\.\/agents\.html"[^>]*>For AI agents/],
   ];
   const matched = checks.filter(([, pattern]) => pattern.test(html));
@@ -89,7 +89,7 @@ test("Intl handles regional DST, fixed offsets, date changes, and ambiguous or m
   assert.equal(iso("2027-04-04", "12:00", "GMT+5:30"), "2027-04-04T06:30:00.000Z");
   assert.equal(iso("2027-04-04", "12:00", "Europe/Paris"), "2027-04-04T10:00:00.000Z");
   assert.equal(iso("2027-04-04", "23:59", "AoE"), "2027-04-05T11:59:00.000Z");
-  assert.match(localTime(input("2027-04-04", "23:59", "AoE"), "Asia/Tokyo"), /4月5日.*20:59/);
+  assert.match(localTime(input("2027-04-04", "23:59", "AoE"), "Asia/Tokyo"), /5 April 2027.*20:59/);
   assert.equal(deadlineInstant(input("2027-11-07", "01:30", "ET")), null);
   assert.equal(deadlineInstant(input("2027-03-14", "02:30", "ET")), null);
   assert.equal(deadlineInstant(input("2027-04-04", "12:00", null)), null);
@@ -117,7 +117,7 @@ test("AI requires a key, uses the original prompt, and verifies the simulated re
     assert.equal(payload.messages[0].content, originalPrompt.replace("{N}", "1") + "\n\n=== NOTICE notice ===\n" + source);
     return { ok: true, json: async () => ({ content: [{ type: "text", text: JSON.stringify(fakeReply) }] }) };
   };
-  await assert.rejects(checkWithAI(source, "", { request }), /API キー/);
+  await assert.rejects(checkWithAI(source, "", { request }), /Enter your Anthropic API key\./);
   assert.equal(requests, 0);
   const result = await checkWithAI(source, "test-key", { request });
   assert.deepEqual(result.deliverables, [fakeReply[0].deliverables[0]]);
@@ -164,11 +164,11 @@ test("page starts with an example, then shows verified results and empty Done bo
     assert.equal(get("deadline-warning").hidden, false);
     assert.equal(get("local-deadlines").children.length, 2);
     assert.match(get("local-deadlines").textContent, /12:00 JST.*12:00 IST/);
-    assert.match(get("dropped").textContent, /0 件/);
-    assert.match(get("deliverable-rows").textContent, /条件つき · if you apply as a team/);
+    assert.match(get("dropped").textContent, /Items dropped because quotes could not be verified: 0$/);
+    assert.match(get("deliverable-rows").textContent, /Conditional · if you apply as a team/);
     const boxes = [...document.querySelectorAll("tbody input[type=checkbox]")];
     assert.ok(boxes.length > 0);
-    assert.ok(boxes.every((box) => !box.checked && box.getAttribute("aria-label")?.startsWith("済み")));
+    assert.ok(boxes.every((box) => !box.checked && box.getAttribute("aria-label")?.startsWith("Done")));
     boxes[0].click();
     assert.equal(boxes[0].checked, true);
     assert.equal(boxes[1].checked, false);
@@ -178,6 +178,8 @@ test("page starts with an example, then shows verified results and empty Done bo
     assert.equal(get("results").hidden, true);
     assert.equal(get("rules-privacy").hidden, true);
     assert.equal(get("ai-privacy").hidden, false);
+    assert.match(get("ai-privacy").textContent,
+      /When you select Check, the full notice goes to Anthropic using your own API key\. API charges may apply\./);
     assert.equal(apiKey.required, true);
     assert.equal(requests, 0);
     apiKey.value = "test-key";
@@ -188,7 +190,7 @@ test("page starts with an example, then shows verified results and empty Done bo
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(requests, 1);
     assert.equal(get("results").hidden, false);
-    assert.match(get("dropped").textContent, /1 件/);
+    assert.match(get("dropped").textContent, /Items dropped because quotes could not be verified: 1$/);
     get("clear-key").click();
     assert.equal(window.sessionStorage.length, 0);
     assert.equal(get("results").hidden, true);

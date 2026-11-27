@@ -29,9 +29,9 @@ function storeKey(value) {
   try {
     if (value) sessionStorage.setItem(keyName, value);
     else sessionStorage.removeItem(keyName);
-    get("key-hint").textContent = "キーはこのタブのセッションにだけ保存します。";
+    get("key-hint").textContent = "Your key is stored only for this tab's session.";
   } catch {
-    get("key-hint").textContent = "このブラウザではキーをセッションに保存できません。";
+    get("key-hint").textContent = "This browser cannot store your key for this tab's session.";
   }
 }
 
@@ -45,32 +45,32 @@ function element(tag, text, className) {
 }
 
 const studentLabels = new Map([
-  ["undergrad_only", "学部生のみ"],
-  ["enrolled_degree", "学位課程に在籍"],
-  ["students_or_recent_grads", "在学生・最近の卒業生"],
-  ["no_requirement", "学生である必要なし"],
+  ["undergrad_only", "Undergraduates only"],
+  ["enrolled_degree", "Enrolled in a degree program"],
+  ["students_or_recent_grads", "Current students or recent graduates"],
+  ["no_requirement", "No student status required"],
 ]);
-const statusLabels = new Map([["required", "必須"], ["optional", "任意"], ["conditional", "条件つき"]]);
+const statusLabels = new Map([["required", "Required"], ["optional", "Optional"], ["conditional", "Conditional"]]);
 
 function eligibilityTitle(item) {
   switch (item.category) {
     case "age": {
       const { age_min: min, age_max: max } = item;
-      if (Number.isInteger(min) && Number.isInteger(max)) return `${min}〜${max} 歳`;
-      if (Number.isInteger(min)) return `${min} 歳以上`;
-      if (Number.isInteger(max)) return `${max} 歳以下`;
-      return "年齢";
+      if (Number.isInteger(min) && Number.isInteger(max)) return `Ages ${min}–${max}`;
+      if (Number.isInteger(min)) return `Age ${min} or older`;
+      if (Number.isInteger(max)) return `Age ${max} or younger`;
+      return "Age";
     }
-    case "student_status": return studentLabels.get(item.value) ?? "学生の資格";
+    case "student_status": return studentLabels.get(item.value) ?? "Student status";
     case "country": {
-      const countries = Array.isArray(item.countries) ? item.countries.filter((name) => typeof name === "string").join("、") : "";
-      if (item.mode === "worldwide") return "すべての国・地域";
-      if (countries && item.mode === "only") return `${countries} のみ`;
-      if (countries && item.mode === "except") return `${countries} を除く`;
-      return "国・地域";
+      const countries = Array.isArray(item.countries) ? item.countries.filter((name) => typeof name === "string").join(", ") : "";
+      if (item.mode === "worldwide") return "All countries and regions";
+      if (countries && item.mode === "only") return `Only ${countries}`;
+      if (countries && item.mode === "except") return `Except ${countries}`;
+      return "Countries and regions";
     }
-    case "exception": return "例外";
-    default: return "応募資格";
+    case "exception": return "Exception";
+    default: return "Eligibility";
   }
 }
 
@@ -97,7 +97,7 @@ function renderRows(id, items, label, titleFor, badgeFor = () => null) {
     const empty = row.insertCell();
     empty.colSpan = 2;
     empty.className = "empty";
-    empty.textContent = "引用で確認できた項目はありません。";
+    empty.textContent = "No items with verified quotes.";
     return;
   }
   for (const item of items) {
@@ -105,7 +105,7 @@ function renderRows(id, items, label, titleFor, badgeFor = () => null) {
     const box = element("input");
     const title = element("strong", titleFor(item), "item-title");
     box.type = "checkbox";
-    box.setAttribute("aria-label", `済み（${label}） ${title.textContent}`);
+    box.setAttribute("aria-label", `Done (${label}) ${title.textContent}`);
     row.insertCell().append(box);
     const content = row.insertCell();
     content.append(title);
@@ -118,7 +118,7 @@ function renderRows(id, items, label, titleFor, badgeFor = () => null) {
 function deliverableBadge(item) {
   if (item.status !== "conditional") return statusLabels.get(item.status) ?? null;
   const condition = hasQuote(item.quote, item.condition) ? item.condition : conditionFromQuote(item.quote);
-  return condition ? `条件つき · ${condition}` : `条件つき · ${item.quote}`;
+  return condition ? `Conditional · ${condition}` : `Conditional · ${item.quote}`;
 }
 
 function renderDeadlines(deadlines, conflicts) {
@@ -145,11 +145,11 @@ function renderDeadlines(deadlines, conflicts) {
     const source = element("p", null, "original");
     const original = element("q", deadlineOriginal(item));
     original.dir = "auto";
-    source.append("案内の表記 ", original);
-    card.append(element("strong", localTime(item, timeZone) ?? "原文で時刻・時間帯を確認", "local-value"), source);
+    source.append("As written ", original);
+    card.append(element("strong", localTime(item, timeZone) ?? "Check the time and time zone in the notice", "local-value"), source);
     list.append(card);
   }
-  if (!list.children.length) list.append(element("li", "引用で確認できた締切はありません。", "empty"));
+  if (!list.children.length) list.append(element("li", "No deadlines with verified quotes.", "empty"));
 }
 
 function renderConflicts(conflicts) {
@@ -158,7 +158,7 @@ function renderConflicts(conflicts) {
   list.replaceChildren();
   for (const item of conflicts) {
     const entry = element("li");
-    const label = item.topic === "deadline" ? "締切の食い違い" : "記述の食い違い";
+    const label = item.topic === "deadline" ? "Conflicting deadlines" : "Conflicting statements";
     entry.append(element("strong", label), blockquote(item.quote_a), blockquote(item.quote_b));
     list.append(entry);
   }
@@ -166,12 +166,12 @@ function renderConflicts(conflicts) {
 
 function render(result) {
   renderDeadlines(result.deadlines, result.conflicts);
-  renderRows("deadline-rows", result.deadlines, "締切", deadlineOriginal);
-  renderRows("eligibility-rows", result.eligibility, "資格", eligibilityTitle);
-  renderRows("deliverable-rows", result.deliverables, "提出物",
-    (item) => typeof item.item === "string" && item.item.trim() ? item.item : "提出物", deliverableBadge);
+  renderRows("deadline-rows", result.deadlines, "Deadline", deadlineOriginal);
+  renderRows("eligibility-rows", result.eligibility, "Eligibility", eligibilityTitle);
+  renderRows("deliverable-rows", result.deliverables, "Submission",
+    (item) => typeof item.item === "string" && item.item.trim() ? item.item : "Submission", deliverableBadge);
   renderConflicts(result.conflicts);
-  get("dropped").textContent = `引用を確認できず除外した項目 ${result.dropped} 件`;
+  get("dropped").textContent = `Items dropped because quotes could not be verified: ${result.dropped}`;
   results.hidden = false;
   results.focus();
 }
@@ -223,7 +223,7 @@ form.addEventListener("submit", async (event) => {
   const text = notice.value;
   resetResults();
   if (!text.trim()) {
-    status.textContent = "案内の文を貼ってください。";
+    status.textContent = "Paste the notice text.";
     notice.focus();
     return;
   }
@@ -235,7 +235,7 @@ form.addEventListener("submit", async (event) => {
   pending = controller;
   checkButton.disabled = true;
   form.setAttribute("aria-busy", "true");
-  status.textContent = "Anthropic の回答を待っています。";
+  status.textContent = "Waiting for Anthropic…";
   try {
     const result = await checkWithAI(text, key.value, { signal: controller.signal });
     if (controller === pending) {
@@ -244,9 +244,13 @@ form.addEventListener("submit", async (event) => {
     }
   } catch (error) {
     if (controller === pending) {
-      status.textContent = error instanceof TypeError
-        ? "Anthropic に接続できませんでした。通信状況を確認してください。"
-        : error.message;
+      if (error instanceof TypeError) {
+        status.textContent = "Could not connect to Anthropic. Check your connection.";
+      } else if (error instanceof SyntaxError) {
+        status.textContent = "Could not read the AI reply as JSON.";
+      } else {
+        status.textContent = error.message;
+      }
     }
   } finally {
     if (controller === pending) {

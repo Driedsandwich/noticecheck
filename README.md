@@ -1,20 +1,20 @@
-# NoticeCheck — 募集案内の確かめ表
+# NoticeCheck — Application Checklist
 
-奨学金やハッカソンなどの案内を貼って **Check** を押すと、締切・資格・提出物の確かめ表を作ります。既定は無料で、案内の文を外へ送りません。引用が原文と一字ずつ一致する項目だけを表示し、締切の食い違いは両方の記述を残します。どちらが有効かは主催者に確認してください。
+Paste a scholarship, hackathon, or other application notice and select **Check**. NoticeCheck lists deadlines, eligibility, and what to submit. The default check is free and keeps the notice on your device. Each item must have a quote that appears exactly in the notice. If two deadlines conflict, NoticeCheck shows both. Ask the organizer which one applies.
 
-## Web で試す
+## Try the web app
 
 ```sh
 python3 -m http.server --bind 127.0.0.1 --directory web 8000
 ```
 
-ブラウザで `http://127.0.0.1:8000/` を開きます。最初は例文が入っています。**Check** の後、上部に端末の時間帯での締切と元の表記が並びます。時刻や時間帯を一意に読めない場合は原文の確認を促します。「済み」の箱は自分用で、新しい確かめ表では空欄です。
+Open `http://127.0.0.1:8000/` in your browser. Try the example or paste your own notice. After you select **Check**, the page shows each deadline in your device's time zone alongside the original wording. If the time or time zone is unclear, the page asks you to check the notice. Use the Done boxes to track your progress. Each new checklist starts with empty boxes. For conditional submissions, read the condition to see whether it applies to you.
 
-GitHub Pages に置くファイルは `web/` の中身です。この中身を公開用 artifact または公開ブランチのルートに配置します。ビルドは不要です。灰色の配色は `web/styles.css` の `:root` の CSS 変数で差し替えられます。配布するページはブラウザ標準機能で動きます。許諾についてはページのフッターから確認できます。 [スタイルシート](web/styles.css) · [THIRD_PARTY_NOTICES.txt](web/THIRD_PARTY_NOTICES.txt)
+To publish on GitHub Pages, put the contents of `web/` at the root of the publish artifact or branch. The page uses standard browser features and needs no build step. Change the gray color scheme using the CSS variables in `:root`. The footer links to license notices. [Stylesheet](web/styles.css) · [Third-party notices](web/THIRD_PARTY_NOTICES.txt)
 
-「AI の読み取り」は任意です。自分の Anthropic API キーを入力し **Check** を押すと、案内の全文と専用の頼み文を Anthropic の Messages API へ送って Haiku で読み取ります。キーの保存先はタブの `sessionStorage` で、「キーを消す」で削除できます。引用はブラウザ内で照合します。利用料金がかかる場合があります。実際の API 接続とアカウントごとのモデル利用可否は未確認です。 [元の頼み文](prompt.txt)
+The optional AI check requires your own Anthropic API key. Before you select **Check**, the page tells you that it will send the full notice to Anthropic. It also sends a custom prompt to the Anthropic Messages API for Haiku to read. API charges may apply. The browser checks the quotes locally. Your key is stored in this tab's `sessionStorage`. Select **Clear key** to remove it. Live API access and model availability for individual accounts are unverified. [Original prompt](prompt.txt)
 
-## CLI・MCP・ブラウザから呼ぶ
+## Use the CLI, MCP, or browser API
 
 ```sh
 python3 -m pip install .
@@ -22,9 +22,9 @@ noticecheck check notice.txt
 noticecheck check - < notice.txt
 ```
 
-標準出力は JSON です。認証済みの Claude CLI がある環境で `noticecheck check --llm notice.txt` を実行すると、元の頼み文と案内を送って Haiku で読み取り、手元で引用を照合します。
+The CLI writes JSON to standard output. The default check runs locally. If your Claude CLI is signed in, `noticecheck check --llm notice.txt` sends the full notice and the original prompt to Anthropic for Haiku to read. It checks the quotes locally.
 
-MCP は `python3 -m pip install '.[mcp]'` で公式の SDK と一緒に導入します。クライアントから `noticecheck-mcp` を stdio で起動し、`check_notice` に `{"text":"案内の全文"}` を渡します。ページ内の JavaScript からは `window.noticecheck.check(text)` で同じローカルの読み取りを使えます。結果は `deadlines`、`eligibility`、`deliverables`、`conflicts`、引用を確認できずに外した数の `dropped` です。 [For AI agents](web/agents.html)
+Install the official MCP SDK with `python3 -m pip install '.[mcp]'`. Start `noticecheck-mcp` from your client over stdio and call `check_notice` with `{"text":"Full notice text"}`. After the checklist page loads, call `window.noticecheck.check(text)` from JavaScript on the page to run the local check. The result includes `deadlines`, `eligibility`, `deliverables`, `conflicts`, and `dropped`, the number of items removed because their quotes could not be verified. [For AI agents](web/agents.html)
 
 ## dev で直したこと
 
@@ -68,27 +68,28 @@ MCP は `python3 -m pip install '.[mcp]'` で公式の SDK と一緒に導入し
 
 旧決まりと専用の頼み文を使った Haiku は既存の結果です。普通の頼み文の AI は test のみで、引用は除外せず数えています。「—」の箇所は比較元の表に値がありません。締切の採点で許される時間帯の別名と、引用の空白の扱いは元の採点器の規則に従いました。Web・CLI・MCP の表示用照合は、空白も含めて文字列がそのまま原文にあることを確認します。 [旧決まりと専用 Haiku](results.md) · [普通の頼み文の比較](strong_results.md)
 
-## 開発の確かめ
+## Run the checks
 
-Node のブラウザ操作テストに jsdom を使います。測定に使った Node は v26 です。
+The browser interaction tests use jsdom. The checks were run with Node v26.
 
 ```sh
 npm ci
 npm test
-node scripts/parity.mjs --set dev
+npm run parity -- --set dev
+npm run parity -- --set test
 ```
 
-Node による Python と JavaScript の出力比較は dev 24/24 本、test 24/24 本が全項目で一致しました。HTML の必須文言は 4/4 件、Node のテストは 7/7 件でした。Node で初期表示から結果表示までを確認し、AI の通信は模擬応答を使いました。
+The Python and JavaScript outputs matched on all fields for 24/24 dev notices and 24/24 test notices. The HTML contained 4/4 required messages, and all 7/7 Node tests passed. The Node tests cover the page from initial load through results and use mock AI replies.
 
-導入後の CLI はファイル入力と標準入力で同じ JSON を返し、公式 MCP クライアントから stdio で呼び出した結果も一致しました。`--llm` は模擬 Claude CLI で元の頼み文と引用の除外を確認しました。
+In earlier checks, the installed CLI returned the same JSON for file and standard input, and the official MCP client returned matching results over stdio. A mock Claude CLI verified that `--llm` used the original prompt and removed items with missing quotes.
 
-採点と出力一致をまとめて測るコマンドは `node scripts/parity.mjs --set test --score` です。測定したコードの SHA-256 と成績を JSON で返します。`--score` の無い実行は正解ファイルを読み込みません。
+To run scoring and compare outputs together, use `node scripts/parity.mjs --set test --score`. It returns scores and SHA-256 hashes of the checked code as JSON. Only `--score` loads the answer files.
 
-## 効かない所
+## Limits
 
-- 案内は英語の架空例で、読み取りやすい書式です。決まりの読み取りでも3欄は満点に近く、この資料では旧版・改良版とも dev と test で 24/24 本でした。普通の頼み文でも、原文に無い引用は Haiku 0/305 件、Sonnet 0/300 件、Opus 0/311 件でした。実在の案内での値は未測定です。 [普通の頼み文の比較](strong_results.md)
-- 決まりの読み取りが扱う締切・資格・提出物の言い回しは、開発用の英語例に沿った範囲です。引用照合が確認するのは文字列です。応募の判断は項目の原文と主催者の案内で確認してください。
-- ブラウザ実機での見た目・スクリーンリーダーでの実読・実 API 接続は未確認です。
+- The notices are fictional English examples with simple formats. Both versions of the rules got all three categories right for 24/24 notices in each set. With the general prompt, the number of quotes missing from the source was 0/305 for Haiku, 0/300 for Sonnet, and 0/311 for Opus. Performance on real notices is unmeasured. [General prompt comparison](strong_results.md)
+- The rules cover wording found in the English development examples. Quote verification checks for an exact text match. Read the quotes and check the organizer's guidance before applying.
+- Appearance in a real browser, screen-reader output, and live API access are unverified.
 
 ## 測りのファイル
 
