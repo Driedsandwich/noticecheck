@@ -1,0 +1,7 @@
+Read the following announcement. List every deadline, every eligibility requirement, and every required or optional deliverable. For each item, include a supporting quote from the announcement. Answer in JSON with keys deadlines, eligibility, deliverables, conflicts (conflicts = any places where the announcement contradicts itself).
+
+There are {N} announcements below. Each starts with a line "=== NOTICE <id> ===". Do this for each announcement separately and return a single JSON array with one object per announcement, in the same order. Each object has the key "id" (the id from the header) plus the four keys above. Field names of the items:
+- deadlines: date (YYYY-MM-DD), time (HH:MM or null), timezone (or null), what, quote
+- eligibility: category (one of age, student_status, country, exception), age_min and age_max (for age; integers or null), value (for student_status: one of enrolled_degree, undergrad_only, students_or_recent_grads, no_requirement, other; for exception: a short description), mode and countries (for country; mode is one of only, except, worldwide), quote
+- deliverables: item, status (one of required, optional, conditional), condition (or null), quote
+- conflicts: topic (one of deadline, eligibility, deliverable, other), description, quote_a, quote_b

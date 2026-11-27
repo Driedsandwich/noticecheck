@@ -1,0 +1,2197 @@
+[
+ {
+  "idx": 25,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-02-12",
+    "time": "09:00",
+    "tz": "UTC",
+    "tzdisp": "UTC",
+    "datestr": "February 12, 2027",
+    "timestr": "9:00 AM",
+    "alts": [],
+    "sentence": "Submit your entry before February 12, 2027, 9:00 AM UTC. Late submissions will not be considered."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "none",
+  "update_sentence": null,
+  "distractor_dates": [
+   "2027-04-17"
+  ],
+  "eligibility": {
+   "age": {
+    "min": 21,
+    "max": 30,
+    "sent": "Applicants must be between 21 and 30 years old.",
+    "anchor": "between 21 and 30 years old"
+   },
+   "student": {
+    "enum": "enrolled_degree",
+    "sent": "Applicants must be currently enrolled in a degree program at an accredited university.",
+    "anchor": "currently enrolled in a degree program"
+   },
+   "country": {
+    "mode": "worldwide",
+    "list": [],
+    "sent": "Applicants from any country may apply.",
+    "anchor": "from any country"
+   },
+   "exceptions": [
+    {
+     "sent": "Previous award winners are not eligible to apply again.",
+     "anchor": "Previous award winners are not eligible"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "enrollment",
+    "status": "required",
+    "anchor": "proof of enrollment",
+    "cond_anchor": null
+   },
+   {
+    "key": "demo",
+    "status": "required",
+    "anchor": "2-minute demo video",
+    "cond_anchor": null
+   },
+   {
+    "key": "resume",
+    "status": "required",
+    "anchor": "current resume",
+    "cond_anchor": null
+   },
+   {
+    "key": "repo",
+    "status": "optional",
+    "anchor": "public GitHub repository",
+    "cond_anchor": null
+   },
+   {
+    "key": "statement",
+    "status": "optional",
+    "anchor": "personal statement",
+    "cond_anchor": null
+   },
+   {
+    "key": "english",
+    "status": "conditional",
+    "anchor": "English proficiency test score",
+    "cond_anchor": "not your first language"
+   }
+  ],
+  "text": "Language Tech Hackathon\n\nGranite Peak Academy is pleased to announce the Language Tech Hackathon, a hackathon for people working on open data. Travel support of up to $5,000 is available for selected participants.\n\nRequired materials: your proof of enrollment, a 2-minute demo video, and a current resume. You may also include a personal statement (maximum 500 words) (optional). An English proficiency test score is required only if English is not your first language. A link to your public GitHub repository is optional but encouraged.\n\nApplicants must be between 21 and 30 years old. Applicants must be currently enrolled in a degree program at an accredited university. Previous award winners are not eligible to apply again. Applicants from any country may apply.\n\nSubmit your entry before February 12, 2027, 9:00 AM UTC. Late submissions will not be considered. The program begins on April 17, 2027.\n\nMore than 800 people took part in the previous edition.",
+  "org": "Granite Peak Academy",
+  "id": "n25",
+  "set": "test"
+ },
+ {
+  "idx": 26,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-03-19",
+    "time": "12:00",
+    "tz": "UTC",
+    "tzdisp": "GMT",
+    "datestr": "March 19, 2027",
+    "timestr": "12:00 p.m.",
+    "alts": [],
+    "sentence": "Submit your entry before March 19, 2027, 12:00 p.m. GMT."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "none",
+  "update_sentence": null,
+  "distractor_dates": [
+   "2027-04-27",
+   "2027-05-27"
+  ],
+  "eligibility": {
+   "age": {
+    "min": 19,
+    "max": null,
+    "sent": "You must be at least 19 years old at the time of application.",
+    "anchor": "at least 19 years old"
+   },
+   "student": {
+    "enum": "undergrad_only",
+    "sent": "Only full-time undergraduate students may apply.",
+    "anchor": "full-time undergraduate students"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "india"
+    ],
+    "sent": "Applicants must be citizens or permanent residents of India.",
+    "anchor": "citizens or permanent residents of India"
+   },
+   "exceptions": [
+    {
+     "sent": "Students in a combined bachelor's/master's program may also apply.",
+     "anchor": "combined bachelor's/master's program"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "cover",
+    "status": "required",
+    "anchor": "cover letter",
+    "cond_anchor": null
+   },
+   {
+    "key": "demo",
+    "status": "required",
+    "anchor": "2-minute demo video",
+    "cond_anchor": null
+   },
+   {
+    "key": "statement",
+    "status": "optional",
+    "anchor": "personal statement",
+    "cond_anchor": null
+   },
+   {
+    "key": "budget",
+    "status": "optional",
+    "anchor": "one-page budget",
+    "cond_anchor": null
+   },
+   {
+    "key": "english",
+    "status": "conditional",
+    "anchor": "English proficiency test score",
+    "cond_anchor": "not your first language"
+   },
+   {
+    "key": "consent",
+    "status": "conditional",
+    "anchor": "signed parental consent form",
+    "cond_anchor": "under 18"
+   }
+  ],
+  "text": "Quantum Futures Fellowship\n\nHarbor Institute is pleased to announce the Quantum Futures Fellowship, a fellowship for people working on community health. Past recipients have gone on to join research labs and early-stage startups.\n\nWho can apply\nApplicants must be citizens or permanent residents of India. Only full-time undergraduate students may apply. You must be at least 19 years old at the time of application. Students in a combined bachelor's/master's program may also apply.\n\nWhat to submit\nIf English is not your first language, you must also submit an English proficiency test score. A personal statement (maximum 500 words) is optional but encouraged. Each application must include a 2-minute demo video. A one-page budget is optional but encouraged. Each application must include a cover letter. A signed parental consent form is required only if you are under 18.\n\nKey dates\nSubmit your entry before March 19, 2027, 12:00 p.m. GMT. Awardees are expected to attend orientation on May 27, 2027. Winners will be announced on April 27, 2027.\n\nThe award includes a $7,500 grant and access to a mentor network.",
+  "org": "Harbor Institute",
+  "id": "n26",
+  "set": "test"
+ },
+ {
+  "idx": 27,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2026-12-14",
+    "time": "23:00",
+    "tz": "ET",
+    "tzdisp": "ET",
+    "datestr": "14 December 2026",
+    "timestr": "11:00 PM",
+    "alts": [],
+    "sentence": "All materials are due no later than 11:00 PM ET on 14 December 2026. Late submissions will not be considered."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "session",
+  "update_sentence": "Update (Nov 26): The information session on 1 December 2026 has been cancelled; slides will be posted online.",
+  "distractor_dates": [
+   "2026-12-01",
+   "2027-01-16"
+  ],
+  "eligibility": {
+   "age": null,
+   "student": {
+    "enum": "enrolled_degree",
+    "sent": "Applicants must be currently enrolled in a degree program at an accredited university.",
+    "anchor": "currently enrolled in a degree program"
+   },
+   "country": {
+    "mode": "worldwide",
+    "list": [],
+    "sent": "Applicants from any country may apply.",
+    "anchor": "from any country"
+   },
+   "exceptions": []
+  },
+  "deliverables": [
+   {
+    "key": "enrollment",
+    "status": "required",
+    "anchor": "proof of enrollment",
+    "cond_anchor": null
+   },
+   {
+    "key": "transcript",
+    "status": "required",
+    "anchor": "unofficial transcript",
+    "cond_anchor": null
+   },
+   {
+    "key": "recommendation",
+    "status": "required",
+    "anchor": "letter of recommendation",
+    "cond_anchor": null
+   },
+   {
+    "key": "repo",
+    "status": "optional",
+    "anchor": "public GitHub repository",
+    "cond_anchor": null
+   }
+  ],
+  "text": "Robotics Hackathon\n\nTidewater Fund is pleased to announce the Robotics Hackathon, a hackathon for people working on energy systems. Travel support of up to $2,000 is available for selected participants.\n\n- All materials are due no later than 11:00 PM ET on 14 December 2026. Late submissions will not be considered.\n- An online information session will be held on 1 December 2026 at 10:00 AM Pacific Time.\n- Decisions will be sent on 16 January 2027, about three weeks after the deadline.\n\n- Applicants must be currently enrolled in a degree program at an accredited university.\n- Applicants from any country may apply.\n\n- Applicants are required to provide one letter of recommendation.\n- Applicants may attach a link to your public GitHub repository, though it is not required.\n- Each application must include your proof of enrollment.\n- Each application must include an unofficial transcript.\n\nThe award includes a $1,000 grant and access to a mentor network.\n\nUpdate (Nov 26): The information session on 1 December 2026 has been cancelled; slides will be posted online.",
+  "org": "Tidewater Fund",
+  "id": "n27",
+  "set": "test"
+ },
+ {
+  "idx": 28,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2026-12-18",
+    "time": "14:30",
+    "tz": "+5:30",
+    "tzdisp": "IST",
+    "datestr": "December 18, 2026",
+    "timestr": "14:30",
+    "alts": [],
+    "sentence": "Applications close on December 18, 2026, 14:30 IST. Late submissions will not be considered."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "none",
+  "update_sentence": null,
+  "distractor_dates": [
+   "2026-11-30",
+   "2027-01-10",
+   "2027-01-24"
+  ],
+  "eligibility": {
+   "age": null,
+   "student": {
+    "enum": "enrolled_degree",
+    "sent": "Applicants must be currently enrolled in a degree program at an accredited university.",
+    "anchor": "currently enrolled in a degree program"
+   },
+   "country": {
+    "mode": "worldwide",
+    "list": [],
+    "sent": "Applicants from any country may apply.",
+    "anchor": "from any country"
+   },
+   "exceptions": [
+    {
+     "sent": "Previous award winners are not eligible to apply again.",
+     "anchor": "Previous award winners are not eligible"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "enrollment",
+    "status": "required",
+    "anchor": "proof of enrollment",
+    "cond_anchor": null
+   },
+   {
+    "key": "cover",
+    "status": "required",
+    "anchor": "cover letter",
+    "cond_anchor": null
+   },
+   {
+    "key": "demo",
+    "status": "optional",
+    "anchor": "2-minute demo video",
+    "cond_anchor": null
+   }
+  ],
+  "text": "Civic Tech Scholarship\n\nMeridian Council is pleased to announce the Civic Tech Scholarship, a scholarship for people working on education access. The award includes a $5,000 grant and access to a mentor network.\n\nKey dates\nApplications close on December 18, 2026, 14:30 IST. Late submissions will not be considered. The program begins on January 24, 2027. Winners will be announced on January 10, 2027. An online information session will be held on November 30, 2026 at 16:00 GMT.\n\nWho can apply\nApplicants from any country may apply. Previous award winners are not eligible to apply again. Applicants must be currently enrolled in a degree program at an accredited university.\n\nWhat to submit\nYou may also include a 2-minute demo video (optional). Required materials: your proof of enrollment and a cover letter.\n\nTravel support of up to $2,000 is available for selected participants.",
+  "org": "Meridian Council",
+  "id": "n28",
+  "set": "test"
+ },
+ {
+  "idx": 29,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-03-17",
+    "time": "23:00",
+    "tz": "+5:30",
+    "tzdisp": "IST",
+    "datestr": "17 March 2027",
+    "timestr": "23:00",
+    "alts": [],
+    "sentence": "All materials are due no later than 23:00 IST on 17 March 2027. Late submissions will not be considered."
+   },
+   {
+    "role": "update",
+    "date": "2027-03-12",
+    "time": "23:00",
+    "tz": "+5:30",
+    "tzdisp": "IST",
+    "datestr": "12 March 2027",
+    "timestr": "23:00",
+    "alts": [],
+    "sentence": "Correction (Feb 25): Due to venue constraints, the deadline is now 12 March 2027 at 23:00 IST."
+   }
+  ],
+  "conflict": true,
+  "conflict_kind": "earlier",
+  "lure": null,
+  "update_sentence": "Correction (Feb 25): Due to venue constraints, the deadline is now 12 March 2027 at 23:00 IST.",
+  "distractor_dates": [
+   "2027-02-26",
+   "2027-06-08"
+  ],
+  "eligibility": {
+   "age": {
+    "min": 21,
+    "max": null,
+    "sent": "You must be at least 21 years old at the time of application.",
+    "anchor": "at least 21 years old"
+   },
+   "student": {
+    "enum": "no_requirement",
+    "sent": "No student status is required; professionals and hobbyists are welcome.",
+    "anchor": "No student status is required"
+   },
+   "country": {
+    "mode": "except",
+    "list": [
+     "india",
+     "australia"
+    ],
+    "sent": "Open to applicants worldwide, except residents of India and Australia.",
+    "anchor": "except residents of India and Australia"
+   },
+   "exceptions": []
+  },
+  "deliverables": [
+   {
+    "key": "demo",
+    "status": "required",
+    "anchor": "2-minute demo video",
+    "cond_anchor": null
+   },
+   {
+    "key": "statement",
+    "status": "required",
+    "anchor": "personal statement",
+    "cond_anchor": null
+   },
+   {
+    "key": "repo",
+    "status": "required",
+    "anchor": "public GitHub repository",
+    "cond_anchor": null
+   },
+   {
+    "key": "portfolio",
+    "status": "optional",
+    "anchor": "link to your portfolio",
+    "cond_anchor": null
+   },
+   {
+    "key": "recommendation",
+    "status": "optional",
+    "anchor": "letter of recommendation",
+    "cond_anchor": null
+   },
+   {
+    "key": "passport",
+    "status": "conditional",
+    "anchor": "copy of your passport",
+    "cond_anchor": "applying from outside your country of citizenship"
+   }
+  ],
+  "text": "Quantum Futures Scholarship\n\nTidewater Fund is pleased to announce the Quantum Futures Scholarship, a scholarship for people working on education access. Past recipients have gone on to join research labs and early-stage startups.\n\nWho can apply\nNo student status is required; professionals and hobbyists are welcome. You must be at least 21 years old at the time of application. Open to applicants worldwide, except residents of India and Australia.\n\nKey dates\nAwardees are expected to attend orientation on 8 June 2027. An online information session will be held on 26 February 2027 at 16:00 PT. All materials are due no later than 23:00 IST on 17 March 2027. Late submissions will not be considered.\n\nWhat to submit\nA link to your portfolio is optional but encouraged. Each application must include a personal statement (maximum 500 words). You must submit a link to your public GitHub repository. A copy of your passport is required only if you are applying from outside your country of citizenship. Each application must include a 2-minute demo video. Applicants may attach one letter of recommendation, though it is not required.\n\nParticipants work on real problems proposed by community partners.\n\nCorrection (Feb 25): Due to venue constraints, the deadline is now 12 March 2027 at 23:00 IST.",
+  "org": "Tidewater Fund",
+  "id": "n29",
+  "set": "test"
+ },
+ {
+  "idx": 30,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-01-24",
+    "time": "14:30",
+    "tz": "PT",
+    "tzdisp": "PST",
+    "datestr": "2027-01-24",
+    "timestr": "14:30",
+    "alts": [
+     {
+      "date": "2027-01-24",
+      "time": "22:30",
+      "tz": "UTC"
+     }
+    ],
+    "conv_datestr": "2027-01-24",
+    "sentence": "All materials are due no later than 14:30 PST on 2027-01-24 (equivalent to 22:30 UTC on 2027-01-24). Late submissions will not be considered."
+   },
+   {
+    "role": "update",
+    "date": "2027-01-20",
+    "time": "14:30",
+    "tz": "PT",
+    "tzdisp": "PST",
+    "datestr": "2027-01-20",
+    "timestr": "14:30",
+    "alts": [],
+    "sentence": "Correction (Jan 13): Due to venue constraints, the deadline is now 2027-01-20 at 14:30 PST."
+   }
+  ],
+  "conflict": true,
+  "conflict_kind": "earlier",
+  "lure": null,
+  "update_sentence": "Correction (Jan 13): Due to venue constraints, the deadline is now 2027-01-20 at 14:30 PST.",
+  "distractor_dates": [
+   "2027-01-05",
+   "2027-02-26"
+  ],
+  "eligibility": {
+   "age": {
+    "min": null,
+    "max": 29,
+    "sent": "Open to applicants who are no older than 29.",
+    "anchor": "no older than 29"
+   },
+   "student": {
+    "enum": "enrolled_degree",
+    "sent": "Applicants must be currently enrolled in a degree program at an accredited university.",
+    "anchor": "currently enrolled in a degree program"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "germany"
+    ],
+    "sent": "Applicants must be citizens or permanent residents of Germany.",
+    "anchor": "citizens or permanent residents of Germany"
+   },
+   "exceptions": [
+    {
+     "sent": "Applicants over 29 may still apply if they are first-year graduate students.",
+     "anchor": "first-year graduate students"
+    },
+    {
+     "sent": "Previous award winners are not eligible to apply again.",
+     "anchor": "Previous award winners are not eligible"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "portfolio",
+    "status": "required",
+    "anchor": "link to your portfolio",
+    "cond_anchor": null
+   },
+   {
+    "key": "statement",
+    "status": "required",
+    "anchor": "personal statement",
+    "cond_anchor": null
+   },
+   {
+    "key": "cover",
+    "status": "optional",
+    "anchor": "cover letter",
+    "cond_anchor": null
+   },
+   {
+    "key": "budget",
+    "status": "optional",
+    "anchor": "one-page budget",
+    "cond_anchor": null
+   }
+  ],
+  "text": "Open Science Scholarship\n\nTidewater Fund is pleased to announce the Open Science Scholarship, a scholarship for people working on education access. Travel support of up to $1,000 is available for selected participants.\n\nWho can apply\nPrevious award winners are not eligible to apply again. Applicants must be citizens or permanent residents of Germany. Applicants over 29 may still apply if they are first-year graduate students. Applicants must be currently enrolled in a degree program at an accredited university. Open to applicants who are no older than 29.\n\nKey dates\nAll materials are due no later than 14:30 PST on 2027-01-24 (equivalent to 22:30 UTC on 2027-01-24). Late submissions will not be considered. Finalists will be notified by 2027-02-26. An online information session will be held on 2027-01-05 at 19:00 PT.\n\nWhat to submit\nRequired materials: a link to your portfolio and a personal statement (maximum 500 words). A one-page budget is optional but encouraged. You may also include a cover letter (optional).\n\nPast recipients have gone on to join research labs and early-stage startups.\n\nCorrection (Jan 13): Due to venue constraints, the deadline is now 2027-01-20 at 14:30 PST.",
+  "org": "Tidewater Fund",
+  "id": "n30",
+  "set": "test"
+ },
+ {
+  "idx": 31,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-04-08",
+    "time": "09:00",
+    "tz": "+5:30",
+    "tzdisp": "IST",
+    "datestr": "8 April 2027",
+    "timestr": "9:00 AM",
+    "alts": [
+     {
+      "date": "2027-04-08",
+      "time": "03:30",
+      "tz": "UTC"
+     }
+    ],
+    "conv_datestr": "8 April 2027",
+    "sentence": "Applications close on 8 April 2027, 9:00 AM IST (equivalent to 03:30 UTC on 8 April 2027)."
+   },
+   {
+    "role": "update",
+    "date": "2027-04-12",
+    "time": "09:00",
+    "tz": "+5:30",
+    "tzdisp": "IST",
+    "datestr": "12 April 2027",
+    "timestr": "9:00 AM",
+    "alts": [],
+    "sentence": "UPDATE (Mar 29): Applications will now be accepted until 12 April 2027, 9:00 AM IST."
+   }
+  ],
+  "conflict": true,
+  "conflict_kind": "extend",
+  "lure": null,
+  "update_sentence": "UPDATE (Mar 29): Applications will now be accepted until 12 April 2027, 9:00 AM IST.",
+  "distractor_dates": [
+   "2027-04-30",
+   "2027-06-28"
+  ],
+  "eligibility": {
+   "age": null,
+   "student": {
+    "enum": "students_or_recent_grads",
+    "sent": "Open to enrolled students and recent graduates (within 12 months of graduation).",
+    "anchor": "enrolled students and recent graduates"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "australia"
+    ],
+    "sent": "Open to residents of the following countries: Australia.",
+    "anchor": "following countries: Australia"
+   },
+   "exceptions": [
+    {
+     "sent": "Previous award winners are not eligible to apply again.",
+     "anchor": "Previous award winners are not eligible"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "statement",
+    "status": "required",
+    "anchor": "personal statement",
+    "cond_anchor": null
+   },
+   {
+    "key": "recommendation",
+    "status": "required",
+    "anchor": "letter of recommendation",
+    "cond_anchor": null
+   },
+   {
+    "key": "budget",
+    "status": "optional",
+    "anchor": "one-page budget",
+    "cond_anchor": null
+   },
+   {
+    "key": "english",
+    "status": "conditional",
+    "anchor": "English proficiency test score",
+    "cond_anchor": "not your first language"
+   }
+  ],
+  "text": "Civic Tech Training Program\n\nFernhill Network is pleased to announce the Civic Tech Training Program, a training program for people working on community health. Sessions are taught by volunteers from industry and academia.\n\nYou may also include a one-page budget (optional). You must submit a personal statement (maximum 500 words). If English is not your first language, you must also submit an English proficiency test score. Applicants are required to provide one letter of recommendation.\n\nFinalists will be notified by 30 April 2027. Applications close on 8 April 2027, 9:00 AM IST (equivalent to 03:30 UTC on 8 April 2027). The program begins on 28 June 2027.\n\nOpen to residents of the following countries: Australia. Open to enrolled students and recent graduates (within 12 months of graduation). Previous award winners are not eligible to apply again.\n\nThe award includes a $2,000 grant and access to a mentor network.\n\nUPDATE (Mar 29): Applications will now be accepted until 12 April 2027, 9:00 AM IST.",
+  "org": "Fernhill Network",
+  "id": "n31",
+  "set": "test"
+ },
+ {
+  "idx": 32,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-03-21",
+    "time": "09:00",
+    "tz": "+9",
+    "tzdisp": "GMT+9",
+    "datestr": "2027-03-21",
+    "timestr": "09:00",
+    "alts": [],
+    "sentence": "All materials are due no later than 09:00 GMT+9 on 2027-03-21. Late submissions will not be considered."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "reminder",
+  "update_sentence": "Reminder (Feb 21): applications still close on 2027-03-21 at 09:00 GMT+9.",
+  "distractor_dates": [
+   "2027-04-08"
+  ],
+  "eligibility": {
+   "age": {
+    "min": 21,
+    "max": 29,
+    "sent": "Participants aged 21-29 are eligible.",
+    "anchor": "aged 21-29"
+   },
+   "student": {
+    "enum": "enrolled_degree",
+    "sent": "Applicants must be currently enrolled in a degree program at an accredited university.",
+    "anchor": "currently enrolled in a degree program"
+   },
+   "country": {
+    "mode": "except",
+    "list": [
+     "japan"
+    ],
+    "sent": "Open to applicants worldwide, except residents of Japan.",
+    "anchor": "except residents of Japan"
+   },
+   "exceptions": [
+    {
+     "sent": "Previous award winners are not eligible to apply again.",
+     "anchor": "Previous award winners are not eligible"
+    },
+    {
+     "sent": "Applicants over 29 may still apply if they are first-year graduate students.",
+     "anchor": "first-year graduate students"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "repo",
+    "status": "required",
+    "anchor": "public GitHub repository",
+    "cond_anchor": null
+   },
+   {
+    "key": "statement",
+    "status": "required",
+    "anchor": "personal statement",
+    "cond_anchor": null
+   },
+   {
+    "key": "transcript",
+    "status": "required",
+    "anchor": "unofficial transcript",
+    "cond_anchor": null
+   },
+   {
+    "key": "portfolio",
+    "status": "optional",
+    "anchor": "link to your portfolio",
+    "cond_anchor": null
+   },
+   {
+    "key": "budget",
+    "status": "optional",
+    "anchor": "one-page budget",
+    "cond_anchor": null
+   }
+  ],
+  "text": "Ocean Health Training Program\n\nCedar Valley Trust is pleased to announce the Ocean Health Training Program, a training program for people working on community health. Past recipients have gone on to join research labs and early-stage startups.\n\nWinners will be announced on 2027-04-08. All materials are due no later than 09:00 GMT+9 on 2027-03-21. Late submissions will not be considered.\n\nOpen to applicants worldwide, except residents of Japan. Applicants must be currently enrolled in a degree program at an accredited university. Participants aged 21-29 are eligible. Applicants over 29 may still apply if they are first-year graduate students. Previous award winners are not eligible to apply again.\n\nRequired materials: a link to your public GitHub repository, a personal statement (maximum 500 words), and an unofficial transcript. A link to your portfolio is optional but encouraged. A one-page budget is optional but encouraged.\n\nTravel support of up to $7,500 is available for selected participants.\n\nReminder (Feb 21): applications still close on 2027-03-21 at 09:00 GMT+9.",
+  "org": "Cedar Valley Trust",
+  "id": "n32",
+  "set": "test"
+ },
+ {
+  "idx": 33,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-01-20",
+    "time": "23:00",
+    "tz": "+1",
+    "tzdisp": "CET",
+    "datestr": "January 20, 2027",
+    "timestr": "11:00 p.m.",
+    "alts": [],
+    "sentence": "Submit your entry before January 20, 2027, 11:00 p.m. CET. Late submissions will not be considered."
+   },
+   {
+    "role": "update",
+    "date": "2027-01-20",
+    "time": "23:00",
+    "tz": "+5:30",
+    "tzdisp": "GMT+5:30",
+    "datestr": "January 20, 2027",
+    "timestr": "11:00 p.m.",
+    "alts": [],
+    "sentence": "Update (Dec 23): To avoid confusion, the deadline is 11:00 p.m. GMT+5:30 on January 20, 2027."
+   }
+  ],
+  "conflict": true,
+  "conflict_kind": "tzshift",
+  "lure": null,
+  "update_sentence": "Update (Dec 23): To avoid confusion, the deadline is 11:00 p.m. GMT+5:30 on January 20, 2027.",
+  "distractor_dates": [],
+  "eligibility": {
+   "age": null,
+   "student": {
+    "enum": "undergrad_only",
+    "sent": "Only full-time undergraduate students may apply.",
+    "anchor": "full-time undergraduate students"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "united kingdom",
+     "brazil",
+     "united states"
+    ],
+    "sent": "Open to residents of the following countries: United Kingdom, Brazil, United States.",
+    "anchor": "following countries: United Kingdom, Brazil, United States"
+   },
+   "exceptions": [
+    {
+     "sent": "Previous award winners are not eligible to apply again.",
+     "anchor": "Previous award winners are not eligible"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "enrollment",
+    "status": "required",
+    "anchor": "proof of enrollment",
+    "cond_anchor": null
+   },
+   {
+    "key": "statement",
+    "status": "required",
+    "anchor": "personal statement",
+    "cond_anchor": null
+   },
+   {
+    "key": "budget",
+    "status": "required",
+    "anchor": "one-page budget",
+    "cond_anchor": null
+   },
+   {
+    "key": "repo",
+    "status": "optional",
+    "anchor": "public GitHub repository",
+    "cond_anchor": null
+   },
+   {
+    "key": "transcript",
+    "status": "optional",
+    "anchor": "unofficial transcript",
+    "cond_anchor": null
+   },
+   {
+    "key": "passport",
+    "status": "conditional",
+    "anchor": "copy of your passport",
+    "cond_anchor": "applying from outside your country of citizenship"
+   }
+  ],
+  "text": "Climate Data Hackathon\n\nPioneer Society is pleased to announce the Climate Data Hackathon, a hackathon for people working on education access. Past recipients have gone on to join research labs and early-stage startups.\n\nOnly full-time undergraduate students may apply. Previous award winners are not eligible to apply again. Open to residents of the following countries: United Kingdom, Brazil, United States.\n\nYou may also include a link to your public GitHub repository (optional). Required materials: your proof of enrollment, a personal statement (maximum 500 words), and a one-page budget. You may also include an unofficial transcript (optional). A copy of your passport is required only if you are applying from outside your country of citizenship.\n\nSubmit your entry before January 20, 2027, 11:00 p.m. CET. Late submissions will not be considered.\n\nParticipants work on real problems proposed by community partners.\n\nUpdate (Dec 23): To avoid confusion, the deadline is 11:00 p.m. GMT+5:30 on January 20, 2027.",
+  "org": "Pioneer Society",
+  "id": "n33",
+  "set": "test"
+ },
+ {
+  "idx": 34,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2026-12-18",
+    "time": "23:00",
+    "tz": "+9",
+    "tzdisp": "GMT+9",
+    "datestr": "December 18, 2026",
+    "timestr": "11:00 p.m.",
+    "alts": [],
+    "sentence": "Submit your entry before December 18, 2026, 11:00 p.m. GMT+9."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "none",
+  "update_sentence": null,
+  "distractor_dates": [
+   "2027-02-21"
+  ],
+  "eligibility": {
+   "age": null,
+   "student": {
+    "enum": "students_or_recent_grads",
+    "sent": "Open to enrolled students and recent graduates (within 12 months of graduation).",
+    "anchor": "enrolled students and recent graduates"
+   },
+   "country": {
+    "mode": "worldwide",
+    "list": [],
+    "sent": "Applicants from any country may apply.",
+    "anchor": "from any country"
+   },
+   "exceptions": [
+    {
+     "sent": "Previous award winners are not eligible to apply again.",
+     "anchor": "Previous award winners are not eligible"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "enrollment",
+    "status": "required",
+    "anchor": "proof of enrollment",
+    "cond_anchor": null
+   },
+   {
+    "key": "statement",
+    "status": "required",
+    "anchor": "personal statement",
+    "cond_anchor": null
+   },
+   {
+    "key": "budget",
+    "status": "optional",
+    "anchor": "one-page budget",
+    "cond_anchor": null
+   },
+   {
+    "key": "cover",
+    "status": "optional",
+    "anchor": "cover letter",
+    "cond_anchor": null
+   },
+   {
+    "key": "english",
+    "status": "conditional",
+    "anchor": "English proficiency test score",
+    "cond_anchor": "not your first language"
+   },
+   {
+    "key": "financial",
+    "status": "conditional",
+    "anchor": "statement of financial need",
+    "cond_anchor": "need-based award"
+   }
+  ],
+  "text": "Public Health Scholarship\n\nCedar Valley Trust is pleased to announce the Public Health Scholarship, a scholarship for people working on open data. Past recipients have gone on to join research labs and early-stage startups.\n\nWho can apply\nPrevious award winners are not eligible to apply again. Applicants from any country may apply. Open to enrolled students and recent graduates (within 12 months of graduation).\n\nWhat to submit\nApplicants are required to provide your proof of enrollment. A statement of financial need is required only if you are applying for the need-based award. An English proficiency test score is required only if English is not your first language. Each application must include a personal statement (maximum 500 words). You may also include a one-page budget (optional). You may also include a cover letter (optional).\n\nKey dates\nThe program begins on February 21, 2027. Submit your entry before December 18, 2026, 11:00 p.m. GMT+9.\n\nRecipients are asked to share a short public summary of their work at the end of the year.",
+  "org": "Cedar Valley Trust",
+  "id": "n34",
+  "set": "test"
+ },
+ {
+  "idx": 35,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-03-16",
+    "time": "09:00",
+    "tz": "ET",
+    "tzdisp": "EST",
+    "datestr": "Mar. 16, 2027",
+    "timestr": "09:00",
+    "alts": [
+     {
+      "date": "2027-03-16",
+      "time": "14:00",
+      "tz": "UTC"
+     }
+    ],
+    "conv_datestr": "Mar. 16, 2027",
+    "sentence": "Submit your entry before Mar. 16, 2027, 09:00 EST (equivalent to 14:00 UTC on Mar. 16, 2027)."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "reminder",
+  "update_sentence": "Reminder (Mar 4): applications still close on Mar. 16, 2027 at 09:00 EST.",
+  "distractor_dates": [
+   "2027-04-10"
+  ],
+  "eligibility": {
+   "age": {
+    "min": null,
+    "max": 35,
+    "sent": "Open to applicants who are no older than 35.",
+    "anchor": "no older than 35"
+   },
+   "student": {
+    "enum": "no_requirement",
+    "sent": "No student status is required; professionals and hobbyists are welcome.",
+    "anchor": "No student status is required"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "united states"
+    ],
+    "sent": "Open to residents of the following countries: United States.",
+    "anchor": "following countries: United States"
+   },
+   "exceptions": [
+    {
+     "sent": "Residents of Brazil may apply but are not eligible for the cash prize.",
+     "anchor": "may apply but are not eligible for the cash prize"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "resume",
+    "status": "required",
+    "anchor": "current resume",
+    "cond_anchor": null
+   },
+   {
+    "key": "repo",
+    "status": "required",
+    "anchor": "public GitHub repository",
+    "cond_anchor": null
+   },
+   {
+    "key": "budget",
+    "status": "optional",
+    "anchor": "one-page budget",
+    "cond_anchor": null
+   },
+   {
+    "key": "demo",
+    "status": "optional",
+    "anchor": "2-minute demo video",
+    "cond_anchor": null
+   },
+   {
+    "key": "english",
+    "status": "conditional",
+    "anchor": "English proficiency test score",
+    "cond_anchor": "not your first language"
+   },
+   {
+    "key": "passport",
+    "status": "conditional",
+    "anchor": "copy of your passport",
+    "cond_anchor": "applying from outside your country of citizenship"
+   }
+  ],
+  "text": "Public Health Scholarship\n\nMeridian Council is pleased to announce the Public Health Scholarship, a scholarship for people working on language tools. Travel support of up to $5,000 is available for selected participants.\n\nKey dates\n- Winners will be announced on Apr. 10, 2027.\n- Submit your entry before Mar. 16, 2027, 09:00 EST (equivalent to 14:00 UTC on Mar. 16, 2027).\n\nWhat to submit\n- Applicants may attach a 2-minute demo video, though it is not required.\n- You may also include a one-page budget (optional).\n- If you are applying from outside your country of citizenship, you must also submit a copy of your passport.\n- If English is not your first language, you must also submit an English proficiency test score.\n- Each application must include a link to your public GitHub repository.\n- Applicants are required to provide a current resume.\n\nWho can apply\n- No student status is required; professionals and hobbyists are welcome.\n- Open to applicants who are no older than 35.\n- Residents of Brazil may apply but are not eligible for the cash prize.\n- Open to residents of the following countries: United States.\n\nThe award includes a $1,000 grant and access to a mentor network.\n\nReminder (Mar 4): applications still close on Mar. 16, 2027 at 09:00 EST.",
+  "org": "Meridian Council",
+  "id": "n35",
+  "set": "test"
+ },
+ {
+  "idx": 36,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2026-12-23",
+    "time": "17:00",
+    "tz": "PT",
+    "tzdisp": "Pacific Time",
+    "datestr": "2026-12-23",
+    "timestr": "17:00",
+    "alts": [
+     {
+      "date": "2026-12-24",
+      "time": "01:00",
+      "tz": "UTC"
+     }
+    ],
+    "conv_datestr": "2026-12-24",
+    "sentence": "All materials are due no later than 17:00 Pacific Time on 2026-12-23 (equivalent to 01:00 UTC on 2026-12-24). Late submissions will not be considered."
+   },
+   {
+    "role": "update",
+    "date": "2026-12-19",
+    "time": "17:00",
+    "tz": "PT",
+    "tzdisp": "Pacific Time",
+    "datestr": "2026-12-19",
+    "timestr": "17:00",
+    "alts": [],
+    "sentence": "Correction (Nov 29): Due to venue constraints, the deadline is now 2026-12-19 at 17:00 Pacific Time."
+   }
+  ],
+  "conflict": true,
+  "conflict_kind": "earlier",
+  "lure": null,
+  "update_sentence": "Correction (Nov 29): Due to venue constraints, the deadline is now 2026-12-19 at 17:00 Pacific Time.",
+  "distractor_dates": [
+   "2026-12-06",
+   "2027-01-14"
+  ],
+  "eligibility": {
+   "age": {
+    "min": 21,
+    "max": 35,
+    "sent": "Applicants must be between 21 and 35 years old.",
+    "anchor": "between 21 and 35 years old"
+   },
+   "student": {
+    "enum": "enrolled_degree",
+    "sent": "Applicants must be currently enrolled in a degree program at an accredited university.",
+    "anchor": "currently enrolled in a degree program"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "germany",
+     "singapore"
+    ],
+    "sent": "Open to residents of the following countries: Germany, Singapore.",
+    "anchor": "following countries: Germany, Singapore"
+   },
+   "exceptions": [
+    {
+     "sent": "Applicants over 35 may still apply if they are first-year graduate students.",
+     "anchor": "first-year graduate students"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "recommendation",
+    "status": "required",
+    "anchor": "letter of recommendation",
+    "cond_anchor": null
+   },
+   {
+    "key": "resume",
+    "status": "required",
+    "anchor": "current resume",
+    "cond_anchor": null
+   },
+   {
+    "key": "cover",
+    "status": "optional",
+    "anchor": "cover letter",
+    "cond_anchor": null
+   },
+   {
+    "key": "enrollment",
+    "status": "optional",
+    "anchor": "proof of enrollment",
+    "cond_anchor": null
+   },
+   {
+    "key": "financial",
+    "status": "conditional",
+    "anchor": "statement of financial need",
+    "cond_anchor": "need-based award"
+   }
+  ],
+  "text": "Robotics Training Program\n\nBluebird Alliance is pleased to announce the Robotics Training Program, a training program for people working on education access. More than 200 people took part in the previous edition.\n\nA cover letter is optional but encouraged. Applicants may attach your proof of enrollment, though it is not required. A statement of financial need is required only if you are applying for the need-based award. Required materials: one letter of recommendation and a current resume.\n\nAll materials are due no later than 17:00 Pacific Time on 2026-12-23 (equivalent to 01:00 UTC on 2026-12-24). Late submissions will not be considered. Decisions will be sent on 2027-01-14, about three weeks after the deadline. An online information session will be held on 2026-12-06 at 10:00 PST.\n\nOpen to residents of the following countries: Germany, Singapore. Applicants over 35 may still apply if they are first-year graduate students. Applicants must be currently enrolled in a degree program at an accredited university. Applicants must be between 21 and 35 years old.\n\nParticipants work on real problems proposed by community partners.\n\nCorrection (Nov 29): Due to venue constraints, the deadline is now 2026-12-19 at 17:00 Pacific Time.",
+  "org": "Bluebird Alliance",
+  "id": "n36",
+  "set": "test"
+ },
+ {
+  "idx": 37,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-04-19",
+    "time": "23:59",
+    "tz": "+1",
+    "tzdisp": "CET",
+    "datestr": "April 19, 2027",
+    "timestr": "11:59 p.m.",
+    "alts": [],
+    "sentence": "Applications must be submitted by 11:59 p.m. CET on April 19, 2027."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "session",
+  "update_sentence": "Update (Mar 31): The information session on April 8, 2027 has been cancelled; slides will be posted online.",
+  "distractor_dates": [
+   "2027-04-08",
+   "2027-06-14"
+  ],
+  "eligibility": {
+   "age": {
+    "min": 19,
+    "max": null,
+    "sent": "You must be at least 19 years old at the time of application.",
+    "anchor": "at least 19 years old"
+   },
+   "student": {
+    "enum": "enrolled_degree",
+    "sent": "Applicants must be currently enrolled in a degree program at an accredited university.",
+    "anchor": "currently enrolled in a degree program"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "japan",
+     "brazil"
+    ],
+    "sent": "Open to residents of the following countries: Japan, Brazil.",
+    "anchor": "following countries: Japan, Brazil"
+   },
+   "exceptions": [
+    {
+     "sent": "Applicants aged 17 to 18 may apply with written parental consent.",
+     "anchor": "with written parental consent"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "enrollment",
+    "status": "required",
+    "anchor": "proof of enrollment",
+    "cond_anchor": null
+   },
+   {
+    "key": "recommendation",
+    "status": "required",
+    "anchor": "letter of recommendation",
+    "cond_anchor": null
+   },
+   {
+    "key": "cover",
+    "status": "required",
+    "anchor": "cover letter",
+    "cond_anchor": null
+   },
+   {
+    "key": "demo",
+    "status": "optional",
+    "anchor": "2-minute demo video",
+    "cond_anchor": null
+   },
+   {
+    "key": "repo",
+    "status": "optional",
+    "anchor": "public GitHub repository",
+    "cond_anchor": null
+   }
+  ],
+  "text": "Robotics Research Grant\n\nAtlas Open Programme is pleased to announce the Robotics Research Grant, a research grant for people working on language tools. Recipients are asked to share a short public summary of their work at the end of the year.\n\nKey dates\n- Applications must be submitted by 11:59 p.m. CET on April 19, 2027.\n- An online information session will be held on April 8, 2027 at 4:00 p.m. GMT+5:30.\n- The program begins on June 14, 2027.\n\nWho can apply\n- Applicants must be currently enrolled in a degree program at an accredited university.\n- Open to residents of the following countries: Japan, Brazil.\n- You must be at least 19 years old at the time of application.\n- Applicants aged 17 to 18 may apply with written parental consent.\n\nWhat to submit\n- Applicants are required to provide your proof of enrollment.\n- Applicants may attach a 2-minute demo video, though it is not required.\n- You may also include a link to your public GitHub repository (optional).\n- You must submit one letter of recommendation.\n- You must submit a cover letter.\n\nMore than 200 people took part in the previous edition.\n\nUpdate (Mar 31): The information session on April 8, 2027 has been cancelled; slides will be posted online.",
+  "org": "Atlas Open Programme",
+  "id": "n37",
+  "set": "test"
+ },
+ {
+  "idx": 38,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2026-12-16",
+    "time": "23:00",
+    "tz": "+9",
+    "tzdisp": "GMT+9",
+    "datestr": "December 16, 2026",
+    "timestr": "23:00",
+    "alts": [
+     {
+      "date": "2026-12-16",
+      "time": "14:00",
+      "tz": "UTC"
+     }
+    ],
+    "conv_datestr": "December 16, 2026",
+    "sentence": "The application deadline is December 16, 2026 at 23:00 GMT+9 (equivalent to 14:00 UTC on December 16, 2026). Late submissions will not be considered."
+   },
+   {
+    "role": "update",
+    "date": "2026-12-26",
+    "time": "23:00",
+    "tz": "+9",
+    "tzdisp": "GMT+9",
+    "datestr": "December 26, 2026",
+    "timestr": "23:00",
+    "alts": [],
+    "sentence": "UPDATE (Dec 7): Applications will now be accepted until December 26, 2026, 23:00 GMT+9."
+   }
+  ],
+  "conflict": true,
+  "conflict_kind": "extend",
+  "lure": null,
+  "update_sentence": "UPDATE (Dec 7): Applications will now be accepted until December 26, 2026, 23:00 GMT+9.",
+  "distractor_dates": [
+   "2026-12-04"
+  ],
+  "eligibility": {
+   "age": null,
+   "student": {
+    "enum": "enrolled_degree",
+    "sent": "Applicants must be currently enrolled in a degree program at an accredited university.",
+    "anchor": "currently enrolled in a degree program"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "united states"
+    ],
+    "sent": "Open to residents of the following countries: United States.",
+    "anchor": "following countries: United States"
+   },
+   "exceptions": [
+    {
+     "sent": "Applicants who graduated within the last six months are also eligible.",
+     "anchor": "graduated within the last six months"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "repo",
+    "status": "required",
+    "anchor": "public GitHub repository",
+    "cond_anchor": null
+   },
+   {
+    "key": "enrollment",
+    "status": "required",
+    "anchor": "proof of enrollment",
+    "cond_anchor": null
+   },
+   {
+    "key": "demo",
+    "status": "required",
+    "anchor": "2-minute demo video",
+    "cond_anchor": null
+   },
+   {
+    "key": "transcript",
+    "status": "optional",
+    "anchor": "unofficial transcript",
+    "cond_anchor": null
+   }
+  ],
+  "text": "Ocean Health Scholarship\n\nAtlas Open Programme is pleased to announce the Ocean Health Scholarship, a scholarship for people working on open data. Past recipients have gone on to join research labs and early-stage startups.\n\n- Applicants are required to provide your proof of enrollment.\n- Applicants are required to provide a link to your public GitHub repository.\n- An unofficial transcript is optional but encouraged.\n- You must submit a 2-minute demo video.\n\n- The application deadline is December 16, 2026 at 23:00 GMT+9 (equivalent to 14:00 UTC on December 16, 2026). Late submissions will not be considered.\n- An online information session will be held on December 4, 2026 at 19:00 GMT+9.\n\n- Applicants who graduated within the last six months are also eligible.\n- Open to residents of the following countries: United States.\n- Applicants must be currently enrolled in a degree program at an accredited university.\n\nTravel support of up to $1,000 is available for selected participants.\n\nUPDATE (Dec 7): Applications will now be accepted until December 26, 2026, 23:00 GMT+9.",
+  "org": "Atlas Open Programme",
+  "id": "n38",
+  "set": "test"
+ },
+ {
+  "idx": 39,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-04-05",
+    "time": "09:00",
+    "tz": "+5:30",
+    "tzdisp": "IST",
+    "datestr": "Apr. 5, 2027",
+    "timestr": "9:00 a.m.",
+    "alts": [],
+    "sentence": "The application deadline is Apr. 5, 2027 at 9:00 a.m. IST."
+   },
+   {
+    "role": "update",
+    "date": "2027-04-15",
+    "time": "09:00",
+    "tz": "+5:30",
+    "tzdisp": "IST",
+    "datestr": "Apr. 15, 2027",
+    "timestr": "9:00 a.m.",
+    "alts": [],
+    "sentence": "Update (Mar 10): The deadline has been extended to 9:00 a.m. IST on Apr. 15, 2027."
+   }
+  ],
+  "conflict": true,
+  "conflict_kind": "extend",
+  "lure": null,
+  "update_sentence": "Update (Mar 10): The deadline has been extended to 9:00 a.m. IST on Apr. 15, 2027.",
+  "distractor_dates": [
+   "2027-05-12",
+   "2027-06-15"
+  ],
+  "eligibility": {
+   "age": null,
+   "student": {
+    "enum": "no_requirement",
+    "sent": "No student status is required; professionals and hobbyists are welcome.",
+    "anchor": "No student status is required"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "united kingdom",
+     "kenya"
+    ],
+    "sent": "Open to residents of the following countries: United Kingdom, Kenya.",
+    "anchor": "following countries: United Kingdom, Kenya"
+   },
+   "exceptions": [
+    {
+     "sent": "Residents of Canada may apply but are not eligible for the cash prize.",
+     "anchor": "may apply but are not eligible for the cash prize"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "cover",
+    "status": "required",
+    "anchor": "cover letter",
+    "cond_anchor": null
+   },
+   {
+    "key": "recommendation",
+    "status": "required",
+    "anchor": "letter of recommendation",
+    "cond_anchor": null
+   },
+   {
+    "key": "resume",
+    "status": "required",
+    "anchor": "current resume",
+    "cond_anchor": null
+   },
+   {
+    "key": "portfolio",
+    "status": "optional",
+    "anchor": "link to your portfolio",
+    "cond_anchor": null
+   },
+   {
+    "key": "english",
+    "status": "conditional",
+    "anchor": "English proficiency test score",
+    "cond_anchor": "not your first language"
+   },
+   {
+    "key": "passport",
+    "status": "conditional",
+    "anchor": "copy of your passport",
+    "cond_anchor": "applying from outside your country of citizenship"
+   }
+  ],
+  "text": "Clean Energy Summer School\n\nAtlas Open Programme is pleased to announce the Clean Energy Summer School, a summer school for people working on language tools. Recipients are asked to share a short public summary of their work at the end of the year.\n\nKey dates\n- The application deadline is Apr. 5, 2027 at 9:00 a.m. IST.\n- Winners will be announced on May 12, 2027.\n- The program begins on Jun. 15, 2027.\n\nWho can apply\n- No student status is required; professionals and hobbyists are welcome.\n- Open to residents of the following countries: United Kingdom, Kenya.\n- Residents of Canada may apply but are not eligible for the cash prize.\n\nWhat to submit\n- An English proficiency test score is required only if English is not your first language.\n- Applicants are required to provide a cover letter.\n- Applicants are required to provide one letter of recommendation.\n- Each application must include a current resume.\n- If you are applying from outside your country of citizenship, you must also submit a copy of your passport.\n- You may also include a link to your portfolio (optional).\n\nTravel support of up to $2,000 is available for selected participants.\n\nUpdate (Mar 10): The deadline has been extended to 9:00 a.m. IST on Apr. 15, 2027.",
+  "org": "Atlas Open Programme",
+  "id": "n39",
+  "set": "test"
+ },
+ {
+  "idx": 40,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-03-07",
+    "time": "17:00",
+    "tz": "+9",
+    "tzdisp": "UTC+9",
+    "datestr": "March 7, 2027",
+    "timestr": "5:00 PM",
+    "alts": [
+     {
+      "date": "2027-03-07",
+      "time": "08:00",
+      "tz": "UTC"
+     }
+    ],
+    "conv_datestr": "March 7, 2027",
+    "sentence": "Applications close on March 7, 2027, 5:00 PM UTC+9 (equivalent to 08:00 UTC on March 7, 2027). Late submissions will not be considered."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "announce_shift",
+  "update_sentence": "Update (Feb 12): The results announcement has moved from April 2, 2027 to April 9, 2027.",
+  "distractor_dates": [
+   "2027-02-19",
+   "2027-04-02",
+   "2027-04-09"
+  ],
+  "eligibility": {
+   "age": {
+    "min": 18,
+    "max": 30,
+    "sent": "Applicants must be between 18 and 30 years old.",
+    "anchor": "between 18 and 30 years old"
+   },
+   "student": {
+    "enum": "no_requirement",
+    "sent": "No student status is required; professionals and hobbyists are welcome.",
+    "anchor": "No student status is required"
+   },
+   "country": {
+    "mode": "except",
+    "list": [
+     "singapore"
+    ],
+    "sent": "Open to applicants worldwide, except residents of Singapore.",
+    "anchor": "except residents of Singapore"
+   },
+   "exceptions": [
+    {
+     "sent": "Applicants aged 16 to 17 may apply with written parental consent.",
+     "anchor": "with written parental consent"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "resume",
+    "status": "required",
+    "anchor": "current resume",
+    "cond_anchor": null
+   },
+   {
+    "key": "repo",
+    "status": "required",
+    "anchor": "public GitHub repository",
+    "cond_anchor": null
+   },
+   {
+    "key": "cover",
+    "status": "optional",
+    "anchor": "cover letter",
+    "cond_anchor": null
+   },
+   {
+    "key": "roster",
+    "status": "conditional",
+    "anchor": "team roster",
+    "cond_anchor": "apply as a team"
+   }
+  ],
+  "text": "Language Tech Fellowship\n\nPioneer Society is pleased to announce the Language Tech Fellowship, a fellowship for people working on energy systems. Participants work on real problems proposed by community partners.\n\nKey dates\nAn online information session will be held on February 19, 2027 at 4:00 PM ET. Winners will be announced on April 2, 2027. Applications close on March 7, 2027, 5:00 PM UTC+9 (equivalent to 08:00 UTC on March 7, 2027). Late submissions will not be considered.\n\nWhat to submit\nYou must submit a current resume. A cover letter is optional but encouraged. A team roster is required only if you apply as a team. Each application must include a link to your public GitHub repository.\n\nWho can apply\nApplicants aged 16 to 17 may apply with written parental consent. No student status is required; professionals and hobbyists are welcome. Applicants must be between 18 and 30 years old. Open to applicants worldwide, except residents of Singapore.\n\nSessions are taught by volunteers from industry and academia.\n\nUpdate (Feb 12): The results announcement has moved from April 2, 2027 to April 9, 2027.",
+  "org": "Pioneer Society",
+  "id": "n40",
+  "set": "test"
+ },
+ {
+  "idx": 41,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2026-12-02",
+    "time": "14:30",
+    "tz": "ET",
+    "tzdisp": "ET",
+    "datestr": "December 2, 2026",
+    "timestr": "2:30 p.m.",
+    "alts": [
+     {
+      "date": "2026-12-02",
+      "time": "19:30",
+      "tz": "UTC"
+     }
+    ],
+    "conv_datestr": "December 2, 2026",
+    "sentence": "Submit your entry before December 2, 2026, 2:30 p.m. ET (equivalent to 19:30 UTC on December 2, 2026). Late submissions will not be considered."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "none",
+  "update_sentence": null,
+  "distractor_dates": [
+   "2027-02-15"
+  ],
+  "eligibility": {
+   "age": null,
+   "student": {
+    "enum": "enrolled_degree",
+    "sent": "Applicants must be currently enrolled in a degree program at an accredited university.",
+    "anchor": "currently enrolled in a degree program"
+   },
+   "country": {
+    "mode": "worldwide",
+    "list": [],
+    "sent": "Applicants from any country may apply.",
+    "anchor": "from any country"
+   },
+   "exceptions": []
+  },
+  "deliverables": [
+   {
+    "key": "demo",
+    "status": "required",
+    "anchor": "2-minute demo video",
+    "cond_anchor": null
+   },
+   {
+    "key": "enrollment",
+    "status": "required",
+    "anchor": "proof of enrollment",
+    "cond_anchor": null
+   },
+   {
+    "key": "statement",
+    "status": "optional",
+    "anchor": "personal statement",
+    "cond_anchor": null
+   },
+   {
+    "key": "roster",
+    "status": "conditional",
+    "anchor": "team roster",
+    "cond_anchor": "apply as a team"
+   },
+   {
+    "key": "financial",
+    "status": "conditional",
+    "anchor": "statement of financial need",
+    "cond_anchor": "need-based award"
+   }
+  ],
+  "text": "Clean Energy Research Grant\n\nNorthwind Foundation is pleased to announce the Clean Energy Research Grant, a research grant for people working on community health. Sessions are taught by volunteers from industry and academia.\n\n- Applicants must be currently enrolled in a degree program at an accredited university.\n- Applicants from any country may apply.\n\n- Each application must include your proof of enrollment.\n- If you are applying for the need-based award, you must also submit a statement of financial need.\n- If you apply as a team, you must also submit a team roster.\n- You must submit a 2-minute demo video.\n- You may also include a personal statement (maximum 500 words) (optional).\n\n- Submit your entry before December 2, 2026, 2:30 p.m. ET (equivalent to 19:30 UTC on December 2, 2026). Late submissions will not be considered.\n- The program begins on February 15, 2027.\n\nMore than 200 people took part in the previous edition.",
+  "org": "Northwind Foundation",
+  "id": "n41",
+  "set": "test"
+ },
+ {
+  "idx": 42,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-02-28",
+    "time": "18:00",
+    "tz": "AOE",
+    "tzdisp": "AoE",
+    "datestr": "28 February 2027",
+    "timestr": "18:00",
+    "alts": [
+     {
+      "date": "2027-03-01",
+      "time": "06:00",
+      "tz": "UTC"
+     }
+    ],
+    "conv_datestr": "1 March 2027",
+    "sentence": "The application deadline is 28 February 2027 at 18:00 AoE (equivalent to 06:00 UTC on 1 March 2027)."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "session",
+  "update_sentence": "Update (Feb 18): The information session on 19 February 2027 has been cancelled; slides will be posted online.",
+  "distractor_dates": [
+   "2027-02-19",
+   "2027-03-29",
+   "2027-04-29"
+  ],
+  "eligibility": {
+   "age": null,
+   "student": {
+    "enum": "enrolled_degree",
+    "sent": "Applicants must be currently enrolled in a degree program at an accredited university.",
+    "anchor": "currently enrolled in a degree program"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "canada",
+     "united states",
+     "australia"
+    ],
+    "sent": "Open to residents of the following countries: Canada, United States, Australia.",
+    "anchor": "following countries: Canada, United States, Australia"
+   },
+   "exceptions": [
+    {
+     "sent": "Previous award winners are not eligible to apply again.",
+     "anchor": "Previous award winners are not eligible"
+    },
+    {
+     "sent": "Residents of Australia may apply but are not eligible for the cash prize.",
+     "anchor": "may apply but are not eligible for the cash prize"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "resume",
+    "status": "required",
+    "anchor": "current resume",
+    "cond_anchor": null
+   },
+   {
+    "key": "statement",
+    "status": "required",
+    "anchor": "personal statement",
+    "cond_anchor": null
+   },
+   {
+    "key": "portfolio",
+    "status": "required",
+    "anchor": "link to your portfolio",
+    "cond_anchor": null
+   },
+   {
+    "key": "repo",
+    "status": "optional",
+    "anchor": "public GitHub repository",
+    "cond_anchor": null
+   },
+   {
+    "key": "financial",
+    "status": "conditional",
+    "anchor": "statement of financial need",
+    "cond_anchor": "need-based award"
+   }
+  ],
+  "text": "Open Science Hackathon\n\nOrbit Collective is pleased to announce the Open Science Hackathon, a hackathon for people working on energy systems. Recipients are asked to share a short public summary of their work at the end of the year.\n\nWhat to submit\nRequired materials: a current resume, a personal statement (maximum 500 words), and a link to your portfolio. If you are applying for the need-based award, you must also submit a statement of financial need. Applicants may attach a link to your public GitHub repository, though it is not required.\n\nWho can apply\nOpen to residents of the following countries: Canada, United States, Australia. Residents of Australia may apply but are not eligible for the cash prize. Previous award winners are not eligible to apply again. Applicants must be currently enrolled in a degree program at an accredited university.\n\nKey dates\nThe application deadline is 28 February 2027 at 18:00 AoE (equivalent to 06:00 UTC on 1 March 2027). The program begins on 29 April 2027. An online information session will be held on 19 February 2027 at 10:00 CET. Decisions will be sent on 29 March 2027, about three weeks after the deadline.\n\nPast recipients have gone on to join research labs and early-stage startups.\n\nUpdate (Feb 18): The information session on 19 February 2027 has been cancelled; slides will be posted online.",
+  "org": "Orbit Collective",
+  "id": "n42",
+  "set": "test"
+ },
+ {
+  "idx": 43,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2026-12-12",
+    "time": "14:30",
+    "tz": "ET",
+    "tzdisp": "ET",
+    "datestr": "12 December 2026",
+    "timestr": "2:30 PM",
+    "alts": [
+     {
+      "date": "2026-12-12",
+      "time": "19:30",
+      "tz": "UTC"
+     }
+    ],
+    "conv_datestr": "12 December 2026",
+    "sentence": "All materials are due no later than 2:30 PM ET on 12 December 2026 (equivalent to 19:30 UTC on 12 December 2026). Late submissions will not be considered."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "announce_shift",
+  "update_sentence": "Update (Nov 24): The results announcement has moved from 12 January 2027 to 17 January 2027.",
+  "distractor_dates": [
+   "2027-01-12",
+   "2027-01-17",
+   "2027-02-17"
+  ],
+  "eligibility": {
+   "age": {
+    "min": null,
+    "max": 24,
+    "sent": "Open to applicants who are no older than 24.",
+    "anchor": "no older than 24"
+   },
+   "student": {
+    "enum": "no_requirement",
+    "sent": "No student status is required; professionals and hobbyists are welcome.",
+    "anchor": "No student status is required"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "united states"
+    ],
+    "sent": "Open to residents of the following countries: United States.",
+    "anchor": "following countries: United States"
+   },
+   "exceptions": []
+  },
+  "deliverables": [
+   {
+    "key": "cover",
+    "status": "required",
+    "anchor": "cover letter",
+    "cond_anchor": null
+   },
+   {
+    "key": "portfolio",
+    "status": "required",
+    "anchor": "link to your portfolio",
+    "cond_anchor": null
+   },
+   {
+    "key": "recommendation",
+    "status": "optional",
+    "anchor": "letter of recommendation",
+    "cond_anchor": null
+   },
+   {
+    "key": "transcript",
+    "status": "optional",
+    "anchor": "unofficial transcript",
+    "cond_anchor": null
+   }
+  ],
+  "text": "Digital Humanities Summer School\n\nMeridian Council is pleased to announce the Digital Humanities Summer School, a summer school for people working on language tools. Travel support of up to $1,000 is available for selected participants.\n\nWho can apply\nOpen to residents of the following countries: United States. Open to applicants who are no older than 24. No student status is required; professionals and hobbyists are welcome.\n\nKey dates\nAll materials are due no later than 2:30 PM ET on 12 December 2026 (equivalent to 19:30 UTC on 12 December 2026). Late submissions will not be considered. Decisions will be sent on 12 January 2027, about three weeks after the deadline. Awardees are expected to attend orientation on 17 February 2027.\n\nWhat to submit\nAn unofficial transcript is optional but encouraged. One letter of recommendation is optional but encouraged. Required materials: a cover letter and a link to your portfolio.\n\nMore than 450 people took part in the previous edition.\n\nUpdate (Nov 24): The results announcement has moved from 12 January 2027 to 17 January 2027.",
+  "org": "Meridian Council",
+  "id": "n43",
+  "set": "test"
+ },
+ {
+  "idx": 44,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-04-05",
+    "time": "18:00",
+    "tz": "UTC",
+    "tzdisp": "UTC",
+    "datestr": "Apr. 5, 2027",
+    "timestr": "6:00 p.m.",
+    "alts": [],
+    "sentence": "All materials are due no later than 6:00 p.m. UTC on Apr. 5, 2027."
+   },
+   {
+    "role": "update",
+    "date": "2027-04-05",
+    "time": "18:00",
+    "tz": "AOE",
+    "tzdisp": "AoE",
+    "datestr": "Apr. 5, 2027",
+    "timestr": "6:00 p.m.",
+    "alts": [],
+    "sentence": "Update (Mar 6): To avoid confusion, the deadline is 6:00 p.m. AoE on Apr. 5, 2027."
+   }
+  ],
+  "conflict": true,
+  "conflict_kind": "tzshift",
+  "lure": null,
+  "update_sentence": "Update (Mar 6): To avoid confusion, the deadline is 6:00 p.m. AoE on Apr. 5, 2027.",
+  "distractor_dates": [
+   "2027-05-12",
+   "2027-06-05"
+  ],
+  "eligibility": {
+   "age": null,
+   "student": {
+    "enum": "undergrad_only",
+    "sent": "Only full-time undergraduate students may apply.",
+    "anchor": "full-time undergraduate students"
+   },
+   "country": {
+    "mode": "worldwide",
+    "list": [],
+    "sent": "Applicants from any country may apply.",
+    "anchor": "from any country"
+   },
+   "exceptions": []
+  },
+  "deliverables": [
+   {
+    "key": "statement",
+    "status": "required",
+    "anchor": "personal statement",
+    "cond_anchor": null
+   },
+   {
+    "key": "repo",
+    "status": "required",
+    "anchor": "public GitHub repository",
+    "cond_anchor": null
+   },
+   {
+    "key": "transcript",
+    "status": "optional",
+    "anchor": "unofficial transcript",
+    "cond_anchor": null
+   },
+   {
+    "key": "recommendation",
+    "status": "optional",
+    "anchor": "letter of recommendation",
+    "cond_anchor": null
+   },
+   {
+    "key": "passport",
+    "status": "conditional",
+    "anchor": "copy of your passport",
+    "cond_anchor": "applying from outside your country of citizenship"
+   }
+  ],
+  "text": "Digital Humanities Hackathon\n\nHarbor Institute is pleased to announce the Digital Humanities Hackathon, a hackathon for people working on open data. Past recipients have gone on to join research labs and early-stage startups.\n\nFinalists will be notified by May 12, 2027. The program begins on Jun. 5, 2027. All materials are due no later than 6:00 p.m. UTC on Apr. 5, 2027.\n\nA copy of your passport is required only if you are applying from outside your country of citizenship. You must submit a personal statement (maximum 500 words). Applicants are required to provide a link to your public GitHub repository. You may also include an unofficial transcript (optional). Applicants may attach one letter of recommendation, though it is not required.\n\nApplicants from any country may apply. Only full-time undergraduate students may apply.\n\nRecipients are asked to share a short public summary of their work at the end of the year.\n\nUpdate (Mar 6): To avoid confusion, the deadline is 6:00 p.m. AoE on Apr. 5, 2027.",
+  "org": "Harbor Institute",
+  "id": "n44",
+  "set": "test"
+ },
+ {
+  "idx": 45,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-03-27",
+    "time": "14:30",
+    "tz": "+9",
+    "tzdisp": "GMT+9",
+    "datestr": "Mar. 27, 2027",
+    "timestr": "2:30 p.m.",
+    "alts": [],
+    "sentence": "Applications must be submitted by 2:30 p.m. GMT+9 on Mar. 27, 2027. Late submissions will not be considered."
+   },
+   {
+    "role": "update",
+    "date": "2027-04-02",
+    "time": "23:59",
+    "tz": "+9",
+    "tzdisp": "GMT+9",
+    "datestr": "Apr. 2, 2027",
+    "timestr": "11:59 p.m.",
+    "alts": [],
+    "sentence": "Update (Mar 20): The deadline has been extended to 11:59 p.m. GMT+9 on Apr. 2, 2027."
+   }
+  ],
+  "conflict": true,
+  "conflict_kind": "extend",
+  "lure": null,
+  "update_sentence": "Update (Mar 20): The deadline has been extended to 11:59 p.m. GMT+9 on Apr. 2, 2027.",
+  "distractor_dates": [
+   "2027-04-20"
+  ],
+  "eligibility": {
+   "age": {
+    "min": 18,
+    "max": 24,
+    "sent": "Participants aged 18-24 are eligible.",
+    "anchor": "aged 18-24"
+   },
+   "student": {
+    "enum": "no_requirement",
+    "sent": "No student status is required; professionals and hobbyists are welcome.",
+    "anchor": "No student status is required"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "united kingdom",
+     "japan"
+    ],
+    "sent": "Open to residents of the following countries: United Kingdom, Japan.",
+    "anchor": "following countries: United Kingdom, Japan"
+   },
+   "exceptions": [
+    {
+     "sent": "Previous award winners are not eligible to apply again.",
+     "anchor": "Previous award winners are not eligible"
+    },
+    {
+     "sent": "Applicants aged 16 to 17 may apply with written parental consent.",
+     "anchor": "with written parental consent"
+    }
+   ]
+  },
+  "deliverables": [
+   {
+    "key": "enrollment",
+    "status": "required",
+    "anchor": "proof of enrollment",
+    "cond_anchor": null
+   },
+   {
+    "key": "cover",
+    "status": "required",
+    "anchor": "cover letter",
+    "cond_anchor": null
+   },
+   {
+    "key": "statement",
+    "status": "optional",
+    "anchor": "personal statement",
+    "cond_anchor": null
+   },
+   {
+    "key": "financial",
+    "status": "conditional",
+    "anchor": "statement of financial need",
+    "cond_anchor": "need-based award"
+   },
+   {
+    "key": "consent",
+    "status": "conditional",
+    "anchor": "signed parental consent form",
+    "cond_anchor": "under 18"
+   }
+  ],
+  "text": "Rural Access Fellowship\n\nGranite Peak Academy is pleased to announce the Rural Access Fellowship, a fellowship for people working on education access. Sessions are taught by volunteers from industry and academia.\n\n- Applications must be submitted by 2:30 p.m. GMT+9 on Mar. 27, 2027. Late submissions will not be considered.\n- Winners will be announced on Apr. 20, 2027.\n\n- A statement of financial need is required only if you are applying for the need-based award.\n- Applicants are required to provide a cover letter.\n- You may also include a personal statement (maximum 500 words) (optional).\n- Each application must include your proof of enrollment.\n- A signed parental consent form is required only if you are under 18.\n\n- Applicants aged 16 to 17 may apply with written parental consent.\n- Open to residents of the following countries: United Kingdom, Japan.\n- Participants aged 18-24 are eligible.\n- No student status is required; professionals and hobbyists are welcome.\n- Previous award winners are not eligible to apply again.\n\nParticipants work on real problems proposed by community partners.\n\nUpdate (Mar 20): The deadline has been extended to 11:59 p.m. GMT+9 on Apr. 2, 2027.",
+  "org": "Granite Peak Academy",
+  "id": "n45",
+  "set": "test"
+ },
+ {
+  "idx": 46,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-03-09",
+    "time": "23:59",
+    "tz": "ET",
+    "tzdisp": "EST",
+    "datestr": "March 9, 2027",
+    "timestr": "11:59 p.m.",
+    "alts": [
+     {
+      "date": "2027-03-10",
+      "time": "04:59",
+      "tz": "UTC"
+     }
+    ],
+    "conv_datestr": "March 10, 2027",
+    "sentence": "Applications must be submitted by 11:59 p.m. EST on March 9, 2027 (equivalent to 04:59 UTC on March 10, 2027)."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "reminder",
+  "update_sentence": "Reminder (Feb 20): applications still close on March 9, 2027 at 11:59 p.m. EST.",
+  "distractor_dates": [
+   "2027-04-09"
+  ],
+  "eligibility": {
+   "age": {
+    "min": null,
+    "max": 24,
+    "sent": "Open to applicants who are no older than 24.",
+    "anchor": "no older than 24"
+   },
+   "student": {
+    "enum": "enrolled_degree",
+    "sent": "Applicants must be currently enrolled in a degree program at an accredited university.",
+    "anchor": "currently enrolled in a degree program"
+   },
+   "country": {
+    "mode": "except",
+    "list": [
+     "india"
+    ],
+    "sent": "Open to applicants worldwide, except residents of India.",
+    "anchor": "except residents of India"
+   },
+   "exceptions": []
+  },
+  "deliverables": [
+   {
+    "key": "recommendation",
+    "status": "required",
+    "anchor": "letter of recommendation",
+    "cond_anchor": null
+   },
+   {
+    "key": "cover",
+    "status": "required",
+    "anchor": "cover letter",
+    "cond_anchor": null
+   },
+   {
+    "key": "portfolio",
+    "status": "optional",
+    "anchor": "link to your portfolio",
+    "cond_anchor": null
+   },
+   {
+    "key": "budget",
+    "status": "optional",
+    "anchor": "one-page budget",
+    "cond_anchor": null
+   }
+  ],
+  "text": "Young Engineers Fellowship\n\nTidewater Fund is pleased to announce the Young Engineers Fellowship, a fellowship for people working on community health. Recipients are asked to share a short public summary of their work at the end of the year.\n\nWinners will be announced on April 9, 2027. Applications must be submitted by 11:59 p.m. EST on March 9, 2027 (equivalent to 04:59 UTC on March 10, 2027).\n\nYou may also include a link to your portfolio (optional). A one-page budget is optional but encouraged. Required materials: one letter of recommendation and a cover letter.\n\nOpen to applicants who are no older than 24. Open to applicants worldwide, except residents of India. Applicants must be currently enrolled in a degree program at an accredited university.\n\nTravel support of up to $5,000 is available for selected participants.\n\nReminder (Feb 20): applications still close on March 9, 2027 at 11:59 p.m. EST.",
+  "org": "Tidewater Fund",
+  "id": "n46",
+  "set": "test"
+ },
+ {
+  "idx": 47,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2027-01-05",
+    "time": "12:00",
+    "tz": "+5:30",
+    "tzdisp": "GMT+5:30",
+    "datestr": "5 January 2027",
+    "timestr": "12:00 p.m.",
+    "alts": [
+     {
+      "date": "2027-01-05",
+      "time": "06:30",
+      "tz": "UTC"
+     }
+    ],
+    "conv_datestr": "5 January 2027",
+    "sentence": "The application deadline is 5 January 2027 at 12:00 p.m. GMT+5:30 (equivalent to 06:30 UTC on 5 January 2027). Late submissions will not be considered."
+   }
+  ],
+  "conflict": false,
+  "conflict_kind": null,
+  "lure": "announce_shift",
+  "update_sentence": "Update (Dec 6): The results announcement has moved from 6 February 2027 to 16 February 2027.",
+  "distractor_dates": [
+   "2026-12-19",
+   "2027-02-06",
+   "2027-02-16",
+   "2027-03-11"
+  ],
+  "eligibility": {
+   "age": {
+    "min": null,
+    "max": 25,
+    "sent": "Open to applicants who are no older than 25.",
+    "anchor": "no older than 25"
+   },
+   "student": {
+    "enum": "no_requirement",
+    "sent": "No student status is required; professionals and hobbyists are welcome.",
+    "anchor": "No student status is required"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "brazil",
+     "canada"
+    ],
+    "sent": "Open to residents of the following countries: Brazil, Canada.",
+    "anchor": "following countries: Brazil, Canada"
+   },
+   "exceptions": []
+  },
+  "deliverables": [
+   {
+    "key": "portfolio",
+    "status": "required",
+    "anchor": "link to your portfolio",
+    "cond_anchor": null
+   },
+   {
+    "key": "budget",
+    "status": "required",
+    "anchor": "one-page budget",
+    "cond_anchor": null
+   },
+   {
+    "key": "transcript",
+    "status": "required",
+    "anchor": "unofficial transcript",
+    "cond_anchor": null
+   },
+   {
+    "key": "enrollment",
+    "status": "optional",
+    "anchor": "proof of enrollment",
+    "cond_anchor": null
+   },
+   {
+    "key": "consent",
+    "status": "conditional",
+    "anchor": "signed parental consent form",
+    "cond_anchor": "under 18"
+   }
+  ],
+  "text": "Civic Tech Fellowship\n\nNorthwind Foundation is pleased to announce the Civic Tech Fellowship, a fellowship for people working on community health. Recipients are asked to share a short public summary of their work at the end of the year.\n\nYou must submit a link to your portfolio. Your proof of enrollment is optional but encouraged. Applicants are required to provide a one-page budget. You must submit an unofficial transcript. A signed parental consent form is required only if you are under 18.\n\nOpen to applicants who are no older than 25. Open to residents of the following countries: Brazil, Canada. No student status is required; professionals and hobbyists are welcome.\n\nAn online information session will be held on 19 December 2026 at 7:00 p.m. GMT+5:30. The program begins on 11 March 2027. The application deadline is 5 January 2027 at 12:00 p.m. GMT+5:30 (equivalent to 06:30 UTC on 5 January 2027). Late submissions will not be considered. Decisions will be sent on 6 February 2027, about three weeks after the deadline.\n\nTravel support of up to $7,500 is available for selected participants.\n\nUpdate (Dec 6): The results announcement has moved from 6 February 2027 to 16 February 2027.",
+  "org": "Northwind Foundation",
+  "id": "n47",
+  "set": "test"
+ },
+ {
+  "idx": 48,
+  "deadline_stmts": [
+   {
+    "role": "main",
+    "date": "2026-12-10",
+    "time": "09:00",
+    "tz": "AOE",
+    "tzdisp": "AoE",
+    "datestr": "December 10, 2026",
+    "timestr": "9:00 a.m.",
+    "alts": [],
+    "sentence": "The application deadline is December 10, 2026 at 9:00 a.m. AoE. Late submissions will not be considered."
+   },
+   {
+    "role": "update",
+    "date": "2026-12-10",
+    "time": "09:00",
+    "tz": "+9",
+    "tzdisp": "JST",
+    "datestr": "December 10, 2026",
+    "timestr": "9:00 a.m.",
+    "alts": [],
+    "sentence": "Update (Nov 29): To avoid confusion, the deadline is 9:00 a.m. JST on December 10, 2026."
+   }
+  ],
+  "conflict": true,
+  "conflict_kind": "tzshift",
+  "lure": null,
+  "update_sentence": "Update (Nov 29): To avoid confusion, the deadline is 9:00 a.m. JST on December 10, 2026.",
+  "distractor_dates": [
+   "2026-12-01",
+   "2027-01-01"
+  ],
+  "eligibility": {
+   "age": {
+    "min": null,
+    "max": 24,
+    "sent": "Open to applicants who are no older than 24.",
+    "anchor": "no older than 24"
+   },
+   "student": {
+    "enum": "students_or_recent_grads",
+    "sent": "Open to enrolled students and recent graduates (within 12 months of graduation).",
+    "anchor": "enrolled students and recent graduates"
+   },
+   "country": {
+    "mode": "only",
+    "list": [
+     "singapore",
+     "kenya"
+    ],
+    "sent": "Open to residents of the following countries: Singapore, Kenya.",
+    "anchor": "following countries: Singapore, Kenya"
+   },
+   "exceptions": []
+  },
+  "deliverables": [
+   {
+    "key": "portfolio",
+    "status": "required",
+    "anchor": "link to your portfolio",
+    "cond_anchor": null
+   },
+   {
+    "key": "budget",
+    "status": "required",
+    "anchor": "one-page budget",
+    "cond_anchor": null
+   },
+   {
+    "key": "repo",
+    "status": "required",
+    "anchor": "public GitHub repository",
+    "cond_anchor": null
+   },
+   {
+    "key": "resume",
+    "status": "optional",
+    "anchor": "current resume",
+    "cond_anchor": null
+   },
+   {
+    "key": "statement",
+    "status": "optional",
+    "anchor": "personal statement",
+    "cond_anchor": null
+   },
+   {
+    "key": "passport",
+    "status": "conditional",
+    "anchor": "copy of your passport",
+    "cond_anchor": "applying from outside your country of citizenship"
+   },
+   {
+    "key": "roster",
+    "status": "conditional",
+    "anchor": "team roster",
+    "cond_anchor": "apply as a team"
+   }
+  ],
+  "text": "Open Science Hackathon\n\nMeridian Council is pleased to announce the Open Science Hackathon, a hackathon for people working on energy systems. More than 450 people took part in the previous edition.\n\n- If you are applying from outside your country of citizenship, you must also submit a copy of your passport.\n- A team roster is required only if you apply as a team.\n- You may also include a personal statement (maximum 500 words) (optional).\n- Each application must include a one-page budget.\n- Each application must include a link to your portfolio.\n- You must submit a link to your public GitHub repository.\n- You may also include a current resume (optional).\n\n- The application deadline is December 10, 2026 at 9:00 a.m. AoE. Late submissions will not be considered.\n- Winners will be announced on January 1, 2027.\n- An online information session will be held on December 1, 2026 at 4:00 p.m. GMT+5:30.\n\n- Open to applicants who are no older than 24.\n- Open to residents of the following countries: Singapore, Kenya.\n- Open to enrolled students and recent graduates (within 12 months of graduation).\n\nParticipants work on real problems proposed by community partners.\n\nUpdate (Nov 29): To avoid confusion, the deadline is 9:00 a.m. JST on December 10, 2026.",
+  "org": "Meridian Council",
+  "id": "n48",
+  "set": "test"
+ }
+]

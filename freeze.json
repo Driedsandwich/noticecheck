@@ -1,0 +1,18 @@
+{
+ "frozen_at": "2026-11-24 20:33:41",
+ "calls_before_test": 9,
+ "sha256": {
+  "prompt.txt": "302eb8f6226d06dfaa4f90d2edf05ce2a96532112e457f405269bad4c043eb2e",
+  "common.py": "1713d419bdef72c3bd8f2c1141adcb5e29761be09747e189782fefdadcd85b46",
+  "make_notices.py": "ad06d96667dbd26bbc0b98b54ae2433ea7f2cdb6f2a602c7d4d9e38e50606fac",
+  "extract_llm.py": "47c0923cf2e5fc06f83c53fc472bce7506f9c49a1c54b883dd433944416a5e2c",
+  "verify_quotes.py": "695f7bc2691befdb92368136c32e6323d970a38c2d33f16035a71131eb70660e",
+  "baseline.py": "fae44ad1d788dda1ef5cb0e4542f8b7bf7de179c8e51180e2a3c903fbb1da488",
+  "evaluate.py": "0f22b4205a32d9131c53837773029f46b0b487f69d3b1f9a14ed721de1a8781d",
+  "README.md": "06f1b55e980ec662c8720f9db8ec3bb0565c4ae20bf740bc0f942c6345883c4d",
+  "notices_test.json": "67e2ee7feb9940c57233010fb84fa8f2bc319595f965adec6fdbf4731e7f1c84",
+  "gold_test.json": "15225853ca56aa55762777c7c6677adc7330c50bcdbb64d502a92615887d4521",
+  "notices_dev.json": "559f0d46d3113d671ff39ae0b7c78915b078493ed70e9e274f56d25fafcb16f8",
+  "gold_dev.json": "412d9bab8161f9157b83f1a52369c2674912ad024d72f73a307bca747fc5c358"
+ }
+}

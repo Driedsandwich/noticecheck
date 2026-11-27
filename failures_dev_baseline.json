@@ -1,0 +1,152 @@
+[
+ {
+  "id": "n02",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": false,
+  "false_conflict_entries": 0,
+  "confusion_entries": 0
+ },
+ {
+  "id": "n06",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": null,
+  "false_conflict_entries": 1,
+  "confusion_entries": 1
+ },
+ {
+  "id": "n07",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": false,
+  "false_conflict_entries": 0,
+  "confusion_entries": 0
+ },
+ {
+  "id": "n09",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": null,
+  "false_conflict_entries": 1,
+  "confusion_entries": 0
+ },
+ {
+  "id": "n14",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": false,
+  "false_conflict_entries": 0,
+  "confusion_entries": 0
+ },
+ {
+  "id": "n16",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": true,
+  "false_conflict_entries": 0,
+  "confusion_entries": 1
+ },
+ {
+  "id": "n17",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": null,
+  "false_conflict_entries": 1,
+  "confusion_entries": 1
+ },
+ {
+  "id": "n18",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": null,
+  "false_conflict_entries": 2,
+  "confusion_entries": 1
+ },
+ {
+  "id": "n21",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": true,
+  "false_conflict_entries": 0,
+  "confusion_entries": 1
+ },
+ {
+  "id": "n22",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": null,
+  "false_conflict_entries": 1,
+  "confusion_entries": 1
+ }
+]

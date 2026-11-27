@@ -1,0 +1,124 @@
+system,metric,value,denominator
+C: haiku + 今の仕組み,deadline,24,24
+C: haiku + 今の仕組み,deadline_time,24,24
+C: haiku + 今の仕組み,elig,24,24
+C: haiku + 今の仕組み,deliv,24,24
+C: haiku + 今の仕組み,all3,24,24
+C: haiku + 今の仕組み,elig_age,24,24
+C: haiku + 今の仕組み,elig_student,24,24
+C: haiku + 今の仕組み,elig_country,24,24
+C: haiku + 今の仕組み,elig_exception,24,24
+C: haiku + 今の仕組み,conflict_kept,10,10
+C: haiku + 今の仕組み,conflict_kept_earlier,3,3
+C: haiku + 今の仕組み,conflict_kept_extend,4,4
+C: haiku + 今の仕組み,conflict_kept_tzshift,3,3
+C: haiku + 今の仕組み,false_conflict_notices,0,14
+C: haiku + 今の仕組み,false_conflict_entries,0,
+C: haiku + 今の仕組み,false_conflict_deadline_topic,0,14
+C: haiku + 今の仕組み,confusion_entries,0,
+C: haiku + 今の仕組み,confusion_notices,0,24
+C: haiku + 今の仕組み,deliv_extra_entries,0,
+C: haiku + 今の仕組み,exception_extra_entries,1,
+C: haiku + 今の仕組み,quote_all,247,247
+C: haiku + 今の仕組み,quote_deadlines,34,34
+C: haiku + 今の仕組み,quote_eligibility,83,83
+C: haiku + 今の仕組み,quote_deliverables,120,120
+C: haiku + 今の仕組み,quote_conflicts,10,10
+C: haiku + 今の仕組み,missing_notices,0,24
+C: haiku + 今の仕組み,sec_per_notice,5.61,
+強い比べ: haiku,deadline,21,24
+強い比べ: haiku,deadline_time,21,24
+強い比べ: haiku,elig,23,24
+強い比べ: haiku,deliv,24,24
+強い比べ: haiku,all3,20,24
+強い比べ: haiku,elig_age,24,24
+強い比べ: haiku,elig_student,24,24
+強い比べ: haiku,elig_country,24,24
+強い比べ: haiku,elig_exception,23,24
+強い比べ: haiku,conflict_kept,10,10
+強い比べ: haiku,conflict_kept_earlier,3,3
+強い比べ: haiku,conflict_kept_extend,4,4
+強い比べ: haiku,conflict_kept_tzshift,3,3
+強い比べ: haiku,false_conflict_notices,10,14
+強い比べ: haiku,false_conflict_entries,19,
+強い比べ: haiku,false_conflict_deadline_topic,4,14
+強い比べ: haiku,confusion_entries,23,
+強い比べ: haiku,confusion_notices,12,24
+強い比べ: haiku,deliv_extra_entries,9,
+強い比べ: haiku,exception_extra_entries,1,
+強い比べ: haiku,quote_all,305,305
+強い比べ: haiku,quote_deadlines,56,56
+強い比べ: haiku,quote_eligibility,83,83
+強い比べ: haiku,quote_deliverables,129,129
+強い比べ: haiku,quote_conflicts,37,37
+強い比べ: haiku,missing_notices,0,24
+強い比べ: haiku,nomatch_all,0,305
+強い比べ: haiku,nomatch_deadlines,0,56
+強い比べ: haiku,nomatch_eligibility,0,83
+強い比べ: haiku,nomatch_deliverables,0,129
+強い比べ: haiku,nomatch_conflicts,0,37
+強い比べ: haiku,sec_per_notice,9.15,
+強い比べ: sonnet,deadline,21,24
+強い比べ: sonnet,deadline_time,21,24
+強い比べ: sonnet,elig,23,24
+強い比べ: sonnet,deliv,24,24
+強い比べ: sonnet,all3,20,24
+強い比べ: sonnet,elig_age,24,24
+強い比べ: sonnet,elig_student,24,24
+強い比べ: sonnet,elig_country,24,24
+強い比べ: sonnet,elig_exception,23,24
+強い比べ: sonnet,conflict_kept,7,10
+強い比べ: sonnet,conflict_kept_earlier,3,3
+強い比べ: sonnet,conflict_kept_extend,1,4
+強い比べ: sonnet,conflict_kept_tzshift,3,3
+強い比べ: sonnet,false_conflict_notices,8,14
+強い比べ: sonnet,false_conflict_entries,8,
+強い比べ: sonnet,false_conflict_deadline_topic,4,14
+強い比べ: sonnet,confusion_entries,39,
+強い比べ: sonnet,confusion_notices,20,24
+強い比べ: sonnet,deliv_extra_entries,7,
+強い比べ: sonnet,exception_extra_entries,0,
+強い比べ: sonnet,quote_all,300,300
+強い比べ: sonnet,quote_deadlines,70,70
+強い比べ: sonnet,quote_eligibility,82,82
+強い比べ: sonnet,quote_deliverables,127,127
+強い比べ: sonnet,quote_conflicts,21,21
+強い比べ: sonnet,missing_notices,0,24
+強い比べ: sonnet,nomatch_all,0,300
+強い比べ: sonnet,nomatch_deadlines,0,70
+強い比べ: sonnet,nomatch_eligibility,0,82
+強い比べ: sonnet,nomatch_deliverables,0,127
+強い比べ: sonnet,nomatch_conflicts,0,21
+強い比べ: sonnet,sec_per_notice,7.98,
+強い比べ: opus,deadline,23,24
+強い比べ: opus,deadline_time,23,24
+強い比べ: opus,elig,23,24
+強い比べ: opus,deliv,24,24
+強い比べ: opus,all3,22,24
+強い比べ: opus,elig_age,24,24
+強い比べ: opus,elig_student,23,24
+強い比べ: opus,elig_country,24,24
+強い比べ: opus,elig_exception,24,24
+強い比べ: opus,conflict_kept,10,10
+強い比べ: opus,conflict_kept_earlier,3,3
+強い比べ: opus,conflict_kept_extend,4,4
+強い比べ: opus,conflict_kept_tzshift,3,3
+強い比べ: opus,false_conflict_notices,9,14
+強い比べ: opus,false_conflict_entries,17,
+強い比べ: opus,false_conflict_deadline_topic,6,14
+強い比べ: opus,confusion_entries,39,
+強い比べ: opus,confusion_notices,20,24
+強い比べ: opus,deliv_extra_entries,4,
+強い比べ: opus,exception_extra_entries,0,
+強い比べ: opus,quote_all,311,311
+強い比べ: opus,quote_deadlines,72,72
+強い比べ: opus,quote_eligibility,82,82
+強い比べ: opus,quote_deliverables,124,124
+強い比べ: opus,quote_conflicts,33,33
+強い比べ: opus,missing_notices,0,24
+強い比べ: opus,nomatch_all,0,311
+強い比べ: opus,nomatch_deadlines,0,72
+強い比べ: opus,nomatch_eligibility,0,82
+強い比べ: opus,nomatch_deliverables,0,124
+強い比べ: opus,nomatch_conflicts,0,33
+強い比べ: opus,sec_per_notice,10.7,

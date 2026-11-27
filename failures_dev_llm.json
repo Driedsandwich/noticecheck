@@ -1,0 +1,17 @@
+[
+ {
+  "id": "n15",
+  "deadline_ok": true,
+  "elig": {
+   "age": false,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": true,
+  "false_conflict_entries": 0,
+  "confusion_entries": 0
+ }
+]

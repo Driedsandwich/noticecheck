@@ -1,0 +1,1903 @@
+{
+ "n01": {
+  "deadlines": [
+   {
+    "date": "2026-12-11",
+    "time": "23:00",
+    "timezone": "UTC",
+    "what": "deadline",
+    "quote": "All materials are due no later than 11:00 p.m. UTC on 2026-12-11."
+   },
+   {
+    "date": "2026-12-11",
+    "time": "23:00",
+    "timezone": "UTC",
+    "what": "deadline",
+    "quote": "Reminder (Dec 6): applications still close on 2026-12-11 at 11:00 p.m. UTC."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "country",
+    "mode": "except",
+    "countries": [
+     "Brazil"
+    ],
+    "quote": "Open to applicants worldwide, except residents of Brazil."
+   },
+   {
+    "category": "student_status",
+    "value": "no_requirement",
+    "quote": "No student status is required; professionals and hobbyists are welcome."
+   },
+   {
+    "category": "age",
+    "age_min": 19,
+    "age_max": 24,
+    "quote": "Applicants must be between 19 and 24 years old."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "parental consent form",
+    "status": "conditional",
+    "condition": "you are under 18.",
+    "quote": "A signed parental consent form is required only if you are under 18."
+   },
+   {
+    "item": "GitHub repository",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach a link to your public GitHub repository, though it is not required."
+   },
+   {
+    "item": "personal statement",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a link to your portfolio, a personal statement (maximum 500 words), and a 2-minute demo video."
+   },
+   {
+    "item": "portfolio",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a link to your portfolio, a personal statement (maximum 500 words), and a 2-minute demo video."
+   },
+   {
+    "item": "demo video",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a link to your portfolio, a personal statement (maximum 500 words), and a 2-minute demo video."
+   }
+  ],
+  "conflicts": [],
+  "id": "n01"
+ },
+ "n02": {
+  "deadlines": [
+   {
+    "date": "2027-04-04",
+    "time": "12:00",
+    "timezone": "UTC+9",
+    "what": "deadline",
+    "quote": "Applications must be submitted by 12:00 UTC+9 on April 4, 2027 (equivalent to 03:00 UTC on April 4, 2027)."
+   },
+   {
+    "date": "2027-04-04",
+    "time": "12:00",
+    "timezone": "IST",
+    "what": "deadline",
+    "quote": "Update (Mar 27): To avoid confusion, the deadline is 12:00 IST on April 4, 2027."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "exception",
+    "value": "Applicants who graduated within the last six months are also eligible.",
+    "quote": "Applicants who graduated within the last six months are also eligible."
+   },
+   {
+    "category": "country",
+    "mode": "worldwide",
+    "countries": [],
+    "quote": "Applicants from any country may apply."
+   },
+   {
+    "category": "student_status",
+    "value": "enrolled_degree",
+    "quote": "Applicants must be currently enrolled in a degree program at an accredited university."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "budget",
+    "status": "optional",
+    "condition": null,
+    "quote": "A one-page budget is optional but encouraged."
+   },
+   {
+    "item": "resume",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include a current resume."
+   },
+   {
+    "item": "parental consent form",
+    "status": "conditional",
+    "condition": "you are under 18, you must also submit a signed parental consent form.",
+    "quote": "If you are under 18, you must also submit a signed parental consent form."
+   },
+   {
+    "item": "team roster",
+    "status": "conditional",
+    "condition": "you apply as a team.",
+    "quote": "A team roster is required only if you apply as a team."
+   },
+   {
+    "item": "portfolio",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include a link to your portfolio."
+   }
+  ],
+  "conflicts": [],
+  "id": "n02"
+ },
+ "n03": {
+  "deadlines": [
+   {
+    "date": "2027-04-27",
+    "time": "18:00",
+    "timezone": "UTC+9",
+    "what": "deadline",
+    "quote": "Submit your entry before 27 April 2027, 6:00 p.m. UTC+9."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "United States",
+     "Singapore"
+    ],
+    "quote": "Open to residents of the following countries: Singapore, United States."
+   },
+   {
+    "category": "student_status",
+    "value": "no_requirement",
+    "quote": "No student status is required; professionals and hobbyists are welcome."
+   },
+   {
+    "category": "exception",
+    "value": "Residents of Brazil may apply but are not eligible for the cash prize.",
+    "quote": "Residents of Brazil may apply but are not eligible for the cash prize."
+   },
+   {
+    "category": "age",
+    "age_min": 21,
+    "age_max": 30,
+    "quote": "Applicants must be between 21 and 30 years old."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "letter of recommendation",
+    "status": "required",
+    "condition": null,
+    "quote": "You must submit one letter of recommendation."
+   },
+   {
+    "item": "demo video",
+    "status": "optional",
+    "condition": null,
+    "quote": "A 2-minute demo video is optional but encouraged."
+   },
+   {
+    "item": "cover letter",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include a cover letter."
+   },
+   {
+    "item": "transcript",
+    "status": "optional",
+    "condition": null,
+    "quote": "An unofficial transcript is optional but encouraged."
+   },
+   {
+    "item": "English proficiency test score",
+    "status": "conditional",
+    "condition": "English is not your first language.",
+    "quote": "An English proficiency test score is required only if English is not your first language."
+   },
+   {
+    "item": "passport",
+    "status": "conditional",
+    "condition": "you are applying from outside your country of citizenship.",
+    "quote": "A copy of your passport is required only if you are applying from outside your country of citizenship."
+   }
+  ],
+  "conflicts": [],
+  "id": "n03"
+ },
+ "n04": {
+  "deadlines": [
+   {
+    "date": "2027-03-13",
+    "time": "23:00",
+    "timezone": "JST",
+    "what": "deadline",
+    "quote": "All materials are due no later than 23:00 JST on 13 March 2027."
+   },
+   {
+    "date": "2027-03-19",
+    "time": "23:00",
+    "timezone": "JST",
+    "what": "deadline",
+    "quote": "UPDATE (Mar 4): Applications will now be accepted until 19 March 2027, 23:00 JST."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "exception",
+    "value": "Residents of Kenya may apply but are not eligible for the cash prize.",
+    "quote": "Residents of Kenya may apply but are not eligible for the cash prize."
+   },
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "India"
+    ],
+    "quote": "Open to residents of the following countries: India."
+   },
+   {
+    "category": "exception",
+    "value": "Applicants over 25 may still apply if they are first-year graduate students.",
+    "quote": "Applicants over 25 may still apply if they are first-year graduate students."
+   },
+   {
+    "category": "age",
+    "age_min": null,
+    "age_max": 25,
+    "quote": "Open to applicants who are no older than 25."
+   },
+   {
+    "category": "student_status",
+    "value": "students_or_recent_grads",
+    "quote": "Open to enrolled students and recent graduates (within 12 months of graduation)."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "resume",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: your proof of enrollment, a current resume, and an unofficial transcript."
+   },
+   {
+    "item": "transcript",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: your proof of enrollment, a current resume, and an unofficial transcript."
+   },
+   {
+    "item": "proof of enrollment",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: your proof of enrollment, a current resume, and an unofficial transcript."
+   },
+   {
+    "item": "cover letter",
+    "status": "optional",
+    "condition": null,
+    "quote": "A cover letter is optional but encouraged."
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "All materials are due no later than 23:00 JST on 13 March 2027.",
+    "quote_b": "UPDATE (Mar 4): Applications will now be accepted until 19 March 2027, 23:00 JST."
+   }
+  ],
+  "id": "n04"
+ },
+ "n05": {
+  "deadlines": [
+   {
+    "date": "2026-12-08",
+    "time": "18:00",
+    "timezone": "GMT",
+    "what": "deadline",
+    "quote": "All materials are due no later than 18:00 GMT on December 8, 2026."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "age",
+    "age_min": 21,
+    "age_max": 30,
+    "quote": "Applicants must be between 21 and 30 years old."
+   },
+   {
+    "category": "student_status",
+    "value": "enrolled_degree",
+    "quote": "Applicants must be currently enrolled in a degree program at an accredited university."
+   },
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "United States",
+     "Brazil"
+    ],
+    "quote": "Open to residents of the following countries: United States, Brazil."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "English proficiency test score",
+    "status": "conditional",
+    "condition": "English is not your first language, you must also submit an English proficiency test score.",
+    "quote": "If English is not your first language, you must also submit an English proficiency test score."
+   },
+   {
+    "item": "proof of enrollment",
+    "status": "optional",
+    "condition": null,
+    "quote": "You may also include your proof of enrollment (optional)."
+   },
+   {
+    "item": "transcript",
+    "status": "optional",
+    "condition": null,
+    "quote": "You may also include an unofficial transcript (optional)."
+   },
+   {
+    "item": "portfolio",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a link to your portfolio and a 2-minute demo video."
+   },
+   {
+    "item": "demo video",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a link to your portfolio and a 2-minute demo video."
+   }
+  ],
+  "conflicts": [],
+  "id": "n05"
+ },
+ "n06": {
+  "deadlines": [
+   {
+    "date": "2027-03-25",
+    "time": "12:00",
+    "timezone": "AoE",
+    "what": "deadline",
+    "quote": "The application deadline is March 25, 2027 at 12:00 AoE."
+   },
+   {
+    "date": "2027-04-27",
+    "time": null,
+    "timezone": null,
+    "what": "deadline",
+    "quote": "Decisions will be sent on April 27, 2027, about three weeks after the deadline."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "student_status",
+    "value": "students_or_recent_grads",
+    "quote": "Open to enrolled students and recent graduates (within 12 months of graduation)."
+   },
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "Japan"
+    ],
+    "quote": "Applicants must be citizens or permanent residents of Japan."
+   },
+   {
+    "category": "exception",
+    "value": "Residents of United States may apply but are not eligible for the cash prize.",
+    "quote": "Residents of United States may apply but are not eligible for the cash prize."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "English proficiency test score",
+    "status": "conditional",
+    "condition": "English is not your first language.",
+    "quote": "An English proficiency test score is required only if English is not your first language."
+   },
+   {
+    "item": "portfolio",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach a link to your portfolio, though it is not required."
+   },
+   {
+    "item": "proof of enrollment",
+    "status": "required",
+    "condition": null,
+    "quote": "You must submit your proof of enrollment."
+   },
+   {
+    "item": "personal statement",
+    "status": "required",
+    "condition": null,
+    "quote": "Applicants are required to provide a personal statement (maximum 500 words)."
+   },
+   {
+    "item": "demo video",
+    "status": "optional",
+    "condition": null,
+    "quote": "You may also include a 2-minute demo video (optional)."
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "The application deadline is March 25, 2027 at 12:00 AoE.",
+    "quote_b": "Decisions will be sent on April 27, 2027, about three weeks after the deadline."
+   }
+  ],
+  "id": "n06"
+ },
+ "n07": {
+  "deadlines": [
+   {
+    "date": "2027-04-13",
+    "time": "23:00",
+    "timezone": "EST",
+    "what": "deadline",
+    "quote": "The application deadline is Apr. 13, 2027 at 11:00 PM EST."
+   },
+   {
+    "date": "2027-04-13",
+    "time": "23:00",
+    "timezone": "AoE",
+    "what": "deadline",
+    "quote": "Update (Mar 15): To avoid confusion, the deadline is 11:00 PM AoE on Apr. 13, 2027."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "Germany"
+    ],
+    "quote": "Open to residents of the following countries: Germany."
+   },
+   {
+    "category": "student_status",
+    "value": "students_or_recent_grads",
+    "quote": "Open to enrolled students and recent graduates (within 12 months of graduation)."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "cover letter",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include a cover letter."
+   },
+   {
+    "item": "personal statement",
+    "status": "required",
+    "condition": null,
+    "quote": "Applicants are required to provide a personal statement (maximum 500 words)."
+   },
+   {
+    "item": "transcript",
+    "status": "optional",
+    "condition": null,
+    "quote": "You may also include an unofficial transcript (optional)."
+   },
+   {
+    "item": "GitHub repository",
+    "status": "optional",
+    "condition": null,
+    "quote": "A link to your public GitHub repository is optional but encouraged."
+   }
+  ],
+  "conflicts": [],
+  "id": "n07"
+ },
+ "n08": {
+  "deadlines": [
+   {
+    "date": "2027-02-09",
+    "time": "18:00",
+    "timezone": "GMT",
+    "what": "deadline",
+    "quote": "Submit your entry before Feb. 9, 2027, 6:00 p.m. GMT."
+   },
+   {
+    "date": "2027-02-06",
+    "time": "18:00",
+    "timezone": "GMT",
+    "what": "deadline",
+    "quote": "Correction (Jan 30): Due to venue constraints, the deadline is now Feb. 6, 2027 at 6:00 p.m. GMT."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "student_status",
+    "value": "students_or_recent_grads",
+    "quote": "Open to enrolled students and recent graduates (within 12 months of graduation)."
+   },
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "Japan"
+    ],
+    "quote": "Open to residents of the following countries: Japan."
+   },
+   {
+    "category": "age",
+    "age_min": 21,
+    "age_max": 29,
+    "quote": "Participants aged 21-29 are eligible."
+   },
+   {
+    "category": "exception",
+    "value": "Residents of United States may apply but are not eligible for the cash prize.",
+    "quote": "Residents of United States may apply but are not eligible for the cash prize."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "parental consent form",
+    "status": "conditional",
+    "condition": "you are under 18.",
+    "quote": "A signed parental consent form is required only if you are under 18."
+   },
+   {
+    "item": "cover letter",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach a cover letter, though it is not required."
+   },
+   {
+    "item": "resume",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a current resume and your proof of enrollment."
+   },
+   {
+    "item": "proof of enrollment",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a current resume and your proof of enrollment."
+   },
+   {
+    "item": "letter of recommendation",
+    "status": "optional",
+    "condition": null,
+    "quote": "One letter of recommendation is optional but encouraged."
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Submit your entry before Feb. 9, 2027, 6:00 p.m. GMT.",
+    "quote_b": "Correction (Jan 30): Due to venue constraints, the deadline is now Feb. 6, 2027 at 6:00 p.m. GMT."
+   }
+  ],
+  "id": "n08"
+ },
+ "n09": {
+  "deadlines": [
+   {
+    "date": "2027-04-28",
+    "time": "12:00",
+    "timezone": "AoE",
+    "what": "deadline",
+    "quote": "Submit your entry before April 28, 2027, 12:00 AoE (equivalent to 00:00 UTC on April 29, 2027)."
+   },
+   {
+    "date": "2027-04-29",
+    "time": "00:00",
+    "timezone": "UTC",
+    "what": "deadline",
+    "quote": "Submit your entry before April 28, 2027, 12:00 AoE (equivalent to 00:00 UTC on April 29, 2027)."
+   },
+   {
+    "date": "2027-04-28",
+    "time": "12:00",
+    "timezone": "AoE",
+    "what": "deadline",
+    "quote": "Reminder (Apr 20): applications still close on April 28, 2027 at 12:00 AoE."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "age",
+    "age_min": 19,
+    "age_max": null,
+    "quote": "You must be at least 19 years old at the time of application."
+   },
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "Germany",
+     "India",
+     "Brazil"
+    ],
+    "quote": "Open to residents of the following countries: Brazil, Germany, India."
+   },
+   {
+    "category": "student_status",
+    "value": "no_requirement",
+    "quote": "No student status is required; professionals and hobbyists are welcome."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "resume",
+    "status": "required",
+    "condition": null,
+    "quote": "Applicants are required to provide a current resume."
+   },
+   {
+    "item": "proof of enrollment",
+    "status": "optional",
+    "condition": null,
+    "quote": "Your proof of enrollment is optional but encouraged."
+   },
+   {
+    "item": "demo video",
+    "status": "required",
+    "condition": null,
+    "quote": "You must submit a 2-minute demo video."
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Submit your entry before April 28, 2027, 12:00 AoE (equivalent to 00:00 UTC on April 29, 2027).",
+    "quote_b": "Reminder (Apr 20): applications still close on April 28, 2027 at 12:00 AoE."
+   }
+  ],
+  "id": "n09"
+ },
+ "n10": {
+  "deadlines": [
+   {
+    "date": "2026-12-29",
+    "time": "09:00",
+    "timezone": "UTC+9",
+    "what": "deadline",
+    "quote": "The application deadline is Dec. 29, 2026 at 9:00 a.m. UTC+9."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "age",
+    "age_min": 19,
+    "age_max": 24,
+    "quote": "Participants aged 19-24 are eligible."
+   },
+   {
+    "category": "student_status",
+    "value": "students_or_recent_grads",
+    "quote": "Open to enrolled students and recent graduates (within 12 months of graduation)."
+   },
+   {
+    "category": "exception",
+    "value": "Previous award winners are not eligible to apply again.",
+    "quote": "Previous award winners are not eligible to apply again."
+   },
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "Germany"
+    ],
+    "quote": "Open to residents of the following countries: Germany."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "resume",
+    "status": "optional",
+    "condition": null,
+    "quote": "You may also include a current resume (optional)."
+   },
+   {
+    "item": "GitHub repository",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a one-page budget, your proof of enrollment, and a link to your public GitHub repository."
+   },
+   {
+    "item": "proof of enrollment",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a one-page budget, your proof of enrollment, and a link to your public GitHub repository."
+   },
+   {
+    "item": "budget",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a one-page budget, your proof of enrollment, and a link to your public GitHub repository."
+   },
+   {
+    "item": "letter of recommendation",
+    "status": "optional",
+    "condition": null,
+    "quote": "One letter of recommendation is optional but encouraged."
+   }
+  ],
+  "conflicts": [],
+  "id": "n10"
+ },
+ "n11": {
+  "deadlines": [
+   {
+    "date": "2027-03-26",
+    "time": "17:00",
+    "timezone": "AoE",
+    "what": "deadline",
+    "quote": "The application deadline is March 26, 2027 at 5:00 PM AoE."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "country",
+    "mode": "except",
+    "countries": [
+     "United Kingdom",
+     "Kenya"
+    ],
+    "quote": "Open to applicants worldwide, except residents of United Kingdom and Kenya."
+   },
+   {
+    "category": "exception",
+    "value": "Applicants aged 17 to 18 may apply with written parental consent.",
+    "quote": "Applicants aged 17 to 18 may apply with written parental consent."
+   },
+   {
+    "category": "student_status",
+    "value": "students_or_recent_grads",
+    "quote": "Open to enrolled students and recent graduates (within 12 months of graduation)."
+   },
+   {
+    "category": "age",
+    "age_min": 19,
+    "age_max": null,
+    "quote": "You must be at least 19 years old at the time of application."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "demo video",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a link to your public GitHub repository, a 2-minute demo video, and a cover letter."
+   },
+   {
+    "item": "GitHub repository",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a link to your public GitHub repository, a 2-minute demo video, and a cover letter."
+   },
+   {
+    "item": "cover letter",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a link to your public GitHub repository, a 2-minute demo video, and a cover letter."
+   },
+   {
+    "item": "letter of recommendation",
+    "status": "optional",
+    "condition": null,
+    "quote": "One letter of recommendation is optional but encouraged."
+   },
+   {
+    "item": "statement of financial need",
+    "status": "conditional",
+    "condition": "you are applying for the need-based award, you must also submit a statement of financial need.",
+    "quote": "If you are applying for the need-based award, you must also submit a statement of financial need."
+   },
+   {
+    "item": "portfolio",
+    "status": "optional",
+    "condition": null,
+    "quote": "You may also include a link to your portfolio (optional)."
+   }
+  ],
+  "conflicts": [],
+  "id": "n11"
+ },
+ "n12": {
+  "deadlines": [
+   {
+    "date": "2027-01-04",
+    "time": "23:59",
+    "timezone": "ET",
+    "what": "deadline",
+    "quote": "The application deadline is 4 January 2027 at 11:59 p.m. ET."
+   },
+   {
+    "date": "2027-01-09",
+    "time": "23:59",
+    "timezone": "ET",
+    "what": "deadline",
+    "quote": "Update (Dec 14): The deadline has been extended to 11:59 p.m. ET on 9 January 2027."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "student_status",
+    "value": "enrolled_degree",
+    "quote": "Applicants must be currently enrolled in a degree program at an accredited university."
+   },
+   {
+    "category": "exception",
+    "value": "Previous award winners are not eligible to apply again.",
+    "quote": "Previous award winners are not eligible to apply again."
+   },
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "Canada",
+     "United Kingdom",
+     "Australia"
+    ],
+    "quote": "Open to residents of the following countries: Australia, United Kingdom, Canada."
+   },
+   {
+    "category": "age",
+    "age_min": 18,
+    "age_max": null,
+    "quote": "You must be at least 18 years old at the time of application."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "parental consent form",
+    "status": "conditional",
+    "condition": "you are under 18, you must also submit a signed parental consent form.",
+    "quote": "If you are under 18, you must also submit a signed parental consent form."
+   },
+   {
+    "item": "proof of enrollment",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach your proof of enrollment, though it is not required."
+   },
+   {
+    "item": "passport",
+    "status": "conditional",
+    "condition": "you are applying from outside your country of citizenship.",
+    "quote": "A copy of your passport is required only if you are applying from outside your country of citizenship."
+   },
+   {
+    "item": "resume",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: an unofficial transcript, a current resume, and a link to your portfolio."
+   },
+   {
+    "item": "transcript",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: an unofficial transcript, a current resume, and a link to your portfolio."
+   },
+   {
+    "item": "portfolio",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: an unofficial transcript, a current resume, and a link to your portfolio."
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "The application deadline is 4 January 2027 at 11:59 p.m. ET.",
+    "quote_b": "Update (Dec 14): The deadline has been extended to 11:59 p.m. ET on 9 January 2027."
+   }
+  ],
+  "id": "n12"
+ },
+ "n13": {
+  "deadlines": [
+   {
+    "date": "2026-12-14",
+    "time": "23:00",
+    "timezone": "Eastern Time",
+    "what": "deadline",
+    "quote": "All materials are due no later than 23:00 Eastern Time on December 14, 2026."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "student_status",
+    "value": "enrolled_degree",
+    "quote": "Applicants must be currently enrolled in a degree program at an accredited university."
+   },
+   {
+    "category": "age",
+    "age_min": 19,
+    "age_max": null,
+    "quote": "You must be at least 19 years old at the time of application."
+   },
+   {
+    "category": "exception",
+    "value": "Previous award winners are not eligible to apply again.",
+    "quote": "Previous award winners are not eligible to apply again."
+   },
+   {
+    "category": "country",
+    "mode": "except",
+    "countries": [
+     "United Kingdom",
+     "Singapore"
+    ],
+    "quote": "Open to applicants worldwide, except residents of United Kingdom and Singapore."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "GitHub repository",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach a link to your public GitHub repository, though it is not required."
+   },
+   {
+    "item": "portfolio",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach a link to your portfolio, though it is not required."
+   },
+   {
+    "item": "personal statement",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include a personal statement (maximum 500 words)."
+   },
+   {
+    "item": "letter of recommendation",
+    "status": "required",
+    "condition": null,
+    "quote": "You must submit one letter of recommendation."
+   },
+   {
+    "item": "team roster",
+    "status": "conditional",
+    "condition": "you apply as a team.",
+    "quote": "A team roster is required only if you apply as a team."
+   }
+  ],
+  "conflicts": [],
+  "id": "n13"
+ },
+ "n14": {
+  "deadlines": [
+   {
+    "date": "2027-01-27",
+    "time": "18:00",
+    "timezone": "CET",
+    "what": "deadline",
+    "quote": "Applications close on Jan. 27, 2027, 6:00 PM CET."
+   },
+   {
+    "date": "2027-01-27",
+    "time": "18:00",
+    "timezone": "PST",
+    "what": "deadline",
+    "quote": "Update (Jan 21): To avoid confusion, the deadline is 6:00 PM PST on Jan. 27, 2027."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "student_status",
+    "value": "no_requirement",
+    "quote": "No student status is required; professionals and hobbyists are welcome."
+   },
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "India"
+    ],
+    "quote": "Open to residents of the following countries: India."
+   },
+   {
+    "category": "exception",
+    "value": "Residents of Singapore may apply but are not eligible for the cash prize.",
+    "quote": "Residents of Singapore may apply but are not eligible for the cash prize."
+   },
+   {
+    "category": "exception",
+    "value": "Previous award winners are not eligible to apply again.",
+    "quote": "Previous award winners are not eligible to apply again."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "English proficiency test score",
+    "status": "conditional",
+    "condition": "English is not your first language, you must also submit an English proficiency test score.",
+    "quote": "If English is not your first language, you must also submit an English proficiency test score."
+   },
+   {
+    "item": "portfolio",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a one-page budget, a link to your public GitHub repository, and a link to your portfolio."
+   },
+   {
+    "item": "GitHub repository",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a one-page budget, a link to your public GitHub repository, and a link to your portfolio."
+   },
+   {
+    "item": "budget",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a one-page budget, a link to your public GitHub repository, and a link to your portfolio."
+   },
+   {
+    "item": "letter of recommendation",
+    "status": "optional",
+    "condition": null,
+    "quote": "You may also include one letter of recommendation (optional)."
+   }
+  ],
+  "conflicts": [],
+  "id": "n14"
+ },
+ "n15": {
+  "deadlines": [
+   {
+    "date": "2027-02-13",
+    "time": "18:00",
+    "timezone": "JST",
+    "what": "deadline",
+    "quote": "All materials are due no later than 6:00 p.m. JST on Feb. 13, 2027 (equivalent to 09:00 UTC on Feb. 13, 2027)."
+   },
+   {
+    "date": "2027-02-08",
+    "time": "18:00",
+    "timezone": "JST",
+    "what": "deadline",
+    "quote": "Correction (Feb 8): Due to venue constraints, the deadline is now Feb. 8, 2027 at 6:00 p.m. JST."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "exception",
+    "value": "Applicants aged 14 to 15 may apply with written parental consent.",
+    "quote": "Applicants aged 14 to 15 may apply with written parental consent."
+   },
+   {
+    "category": "age",
+    "age_min": 16,
+    "age_max": 25,
+    "quote": "Participants aged 16-25 are eligible."
+   },
+   {
+    "category": "student_status",
+    "value": "no_requirement",
+    "quote": "No student status is required; professionals and hobbyists are welcome."
+   },
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "Japan"
+    ],
+    "quote": "Applicants must be citizens or permanent residents of Japan."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "English proficiency test score",
+    "status": "conditional",
+    "condition": "English is not your first language, you must also submit an English proficiency test score.",
+    "quote": "If English is not your first language, you must also submit an English proficiency test score."
+   },
+   {
+    "item": "letter of recommendation",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: one letter of recommendation and a cover letter."
+   },
+   {
+    "item": "cover letter",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: one letter of recommendation and a cover letter."
+   },
+   {
+    "item": "proof of enrollment",
+    "status": "optional",
+    "condition": null,
+    "quote": "You may also include your proof of enrollment (optional)."
+   },
+   {
+    "item": "passport",
+    "status": "conditional",
+    "condition": "you are applying from outside your country of citizenship, you must also submit a copy of your passport.",
+    "quote": "If you are applying from outside your country of citizenship, you must also submit a copy of your passport."
+   },
+   {
+    "item": "budget",
+    "status": "optional",
+    "condition": null,
+    "quote": "A one-page budget is optional but encouraged."
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "All materials are due no later than 6:00 p.m. JST on Feb. 13, 2027 (equivalent to 09:00 UTC on Feb. 13, 2027).",
+    "quote_b": "Correction (Feb 8): Due to venue constraints, the deadline is now Feb. 8, 2027 at 6:00 p.m. JST."
+   }
+  ],
+  "id": "n15"
+ },
+ "n16": {
+  "deadlines": [
+   {
+    "date": "2026-12-10",
+    "time": "14:30",
+    "timezone": "CET",
+    "what": "deadline",
+    "quote": "Applications close on 2026-12-10, 2:30 p.m. CET."
+   },
+   {
+    "date": "2027-01-07",
+    "time": null,
+    "timezone": null,
+    "what": "deadline",
+    "quote": "Decisions will be sent on 2027-01-07, about three weeks after the deadline."
+   },
+   {
+    "date": "2026-12-14",
+    "time": "14:30",
+    "timezone": "CET",
+    "what": "deadline",
+    "quote": "Update (Dec 3): The deadline has been extended to 2:30 p.m. CET on 2026-12-14."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "exception",
+    "value": "Applicants over 35 may still apply if they are first-year graduate students.",
+    "quote": "Applicants over 35 may still apply if they are first-year graduate students."
+   },
+   {
+    "category": "age",
+    "age_min": 16,
+    "age_max": 35,
+    "quote": "Applicants must be between 16 and 35 years old."
+   },
+   {
+    "category": "student_status",
+    "value": "students_or_recent_grads",
+    "quote": "Open to enrolled students and recent graduates (within 12 months of graduation)."
+   },
+   {
+    "category": "country",
+    "mode": "worldwide",
+    "countries": [],
+    "quote": "Applicants from any country may apply."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "letter of recommendation",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: one letter of recommendation and your proof of enrollment."
+   },
+   {
+    "item": "proof of enrollment",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: one letter of recommendation and your proof of enrollment."
+   },
+   {
+    "item": "portfolio",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach a link to your portfolio, though it is not required."
+   },
+   {
+    "item": "demo video",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach a 2-minute demo video, though it is not required."
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Applications close on 2026-12-10, 2:30 p.m. CET.",
+    "quote_b": "Decisions will be sent on 2027-01-07, about three weeks after the deadline."
+   },
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Applications close on 2026-12-10, 2:30 p.m. CET.",
+    "quote_b": "Update (Dec 3): The deadline has been extended to 2:30 p.m. CET on 2026-12-14."
+   },
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Decisions will be sent on 2027-01-07, about three weeks after the deadline.",
+    "quote_b": "Update (Dec 3): The deadline has been extended to 2:30 p.m. CET on 2026-12-14."
+   }
+  ],
+  "id": "n16"
+ },
+ "n17": {
+  "deadlines": [
+   {
+    "date": "2027-01-27",
+    "time": null,
+    "timezone": null,
+    "what": "deadline",
+    "quote": "Decisions will be sent on Jan. 27, 2027, about three weeks after the deadline."
+   },
+   {
+    "date": "2027-01-02",
+    "time": "23:59",
+    "timezone": "ET",
+    "what": "deadline",
+    "quote": "Applications close on Jan. 2, 2027, 23:59 ET."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "country",
+    "mode": "worldwide",
+    "countries": [],
+    "quote": "Applicants from any country may apply."
+   },
+   {
+    "category": "student_status",
+    "value": "no_requirement",
+    "quote": "No student status is required; professionals and hobbyists are welcome."
+   },
+   {
+    "category": "exception",
+    "value": "Previous award winners are not eligible to apply again.",
+    "quote": "Previous award winners are not eligible to apply again."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "cover letter",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include a cover letter."
+   },
+   {
+    "item": "letter of recommendation",
+    "status": "optional",
+    "condition": null,
+    "quote": "One letter of recommendation is optional but encouraged."
+   },
+   {
+    "item": "GitHub repository",
+    "status": "optional",
+    "condition": null,
+    "quote": "You may also include a link to your public GitHub repository (optional)."
+   },
+   {
+    "item": "team roster",
+    "status": "conditional",
+    "condition": "you apply as a team.",
+    "quote": "A team roster is required only if you apply as a team."
+   },
+   {
+    "item": "demo video",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include a 2-minute demo video."
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Decisions will be sent on Jan. 27, 2027, about three weeks after the deadline.",
+    "quote_b": "Applications close on Jan. 2, 2027, 23:59 ET."
+   }
+  ],
+  "id": "n17"
+ },
+ "n18": {
+  "deadlines": [
+   {
+    "date": "2027-02-03",
+    "time": null,
+    "timezone": null,
+    "what": "deadline",
+    "quote": "Decisions will be sent on 3 February 2027, about three weeks after the deadline."
+   },
+   {
+    "date": "2027-01-04",
+    "time": "18:00",
+    "timezone": "UTC+9",
+    "what": "deadline",
+    "quote": "All materials are due no later than 6:00 p.m. UTC+9 on 4 January 2027 (equivalent to 09:00 UTC on 4 January 2027)."
+   },
+   {
+    "date": "2027-01-04",
+    "time": "18:00",
+    "timezone": "UTC+9",
+    "what": "deadline",
+    "quote": "Reminder (Dec 20): applications still close on 4 January 2027 at 6:00 p.m. UTC+9."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "student_status",
+    "value": "no_requirement",
+    "quote": "No student status is required; professionals and hobbyists are welcome."
+   },
+   {
+    "category": "exception",
+    "value": "Previous award winners are not eligible to apply again.",
+    "quote": "Previous award winners are not eligible to apply again."
+   },
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "United Kingdom"
+    ],
+    "quote": "Open to residents of the following countries: United Kingdom."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "passport",
+    "status": "conditional",
+    "condition": "you are applying from outside your country of citizenship.",
+    "quote": "A copy of your passport is required only if you are applying from outside your country of citizenship."
+   },
+   {
+    "item": "demo video",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach a 2-minute demo video, though it is not required."
+   },
+   {
+    "item": "personal statement",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a cover letter and a personal statement (maximum 500 words)."
+   },
+   {
+    "item": "cover letter",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a cover letter and a personal statement (maximum 500 words)."
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Decisions will be sent on 3 February 2027, about three weeks after the deadline.",
+    "quote_b": "All materials are due no later than 6:00 p.m. UTC+9 on 4 January 2027 (equivalent to 09:00 UTC on 4 January 2027)."
+   },
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Decisions will be sent on 3 February 2027, about three weeks after the deadline.",
+    "quote_b": "Reminder (Dec 20): applications still close on 4 January 2027 at 6:00 p.m. UTC+9."
+   }
+  ],
+  "id": "n18"
+ },
+ "n19": {
+  "deadlines": [
+   {
+    "date": "2027-02-17",
+    "time": "23:59",
+    "timezone": "AoE",
+    "what": "deadline",
+    "quote": "Applications close on February 17, 2027, 23:59 AoE."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "country",
+    "mode": "except",
+    "countries": [
+     "India",
+     "Kenya"
+    ],
+    "quote": "Open to applicants worldwide, except residents of Kenya and India."
+   },
+   {
+    "category": "student_status",
+    "value": "undergrad_only",
+    "quote": "Only full-time undergraduate students may apply."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "personal statement",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include a personal statement (maximum 500 words)."
+   },
+   {
+    "item": "portfolio",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include a link to your portfolio."
+   },
+   {
+    "item": "budget",
+    "status": "required",
+    "condition": null,
+    "quote": "Applicants are required to provide a one-page budget."
+   },
+   {
+    "item": "parental consent form",
+    "status": "conditional",
+    "condition": "you are under 18, you must also submit a signed parental consent form.",
+    "quote": "If you are under 18, you must also submit a signed parental consent form."
+   },
+   {
+    "item": "proof of enrollment",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach your proof of enrollment, though it is not required."
+   },
+   {
+    "item": "letter of recommendation",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach one letter of recommendation, though it is not required."
+   }
+  ],
+  "conflicts": [],
+  "id": "n19"
+ },
+ "n20": {
+  "deadlines": [
+   {
+    "date": "2026-12-23",
+    "time": "09:00",
+    "timezone": "UTC",
+    "what": "deadline",
+    "quote": "Applications close on Dec. 23, 2026, 09:00 UTC."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "Canada"
+    ],
+    "quote": "Applicants must be citizens or permanent residents of Canada."
+   },
+   {
+    "category": "student_status",
+    "value": "students_or_recent_grads",
+    "quote": "Open to enrolled students and recent graduates (within 12 months of graduation)."
+   },
+   {
+    "category": "age",
+    "age_min": 19,
+    "age_max": 25,
+    "quote": "Participants aged 19-25 are eligible."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "demo video",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: your proof of enrollment and a 2-minute demo video."
+   },
+   {
+    "item": "proof of enrollment",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: your proof of enrollment and a 2-minute demo video."
+   },
+   {
+    "item": "letter of recommendation",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach one letter of recommendation, though it is not required."
+   },
+   {
+    "item": "personal statement",
+    "status": "optional",
+    "condition": null,
+    "quote": "A personal statement (maximum 500 words) is optional but encouraged."
+   }
+  ],
+  "conflicts": [],
+  "id": "n20"
+ },
+ "n21": {
+  "deadlines": [
+   {
+    "date": "2027-01-25",
+    "time": null,
+    "timezone": null,
+    "what": "deadline",
+    "quote": "Decisions will be sent on 25 January 2027, about three weeks after the deadline."
+   },
+   {
+    "date": "2027-01-09",
+    "time": "14:30",
+    "timezone": "AoE",
+    "what": "deadline",
+    "quote": "Applications close on 9 January 2027, 2:30 PM AoE (equivalent to 02:30 UTC on 10 January 2027)."
+   },
+   {
+    "date": "2027-01-10",
+    "time": "02:30",
+    "timezone": "UTC",
+    "what": "deadline",
+    "quote": "Applications close on 9 January 2027, 2:30 PM AoE (equivalent to 02:30 UTC on 10 January 2027)."
+   },
+   {
+    "date": "2027-01-12",
+    "time": "14:30",
+    "timezone": "AoE",
+    "what": "deadline",
+    "quote": "UPDATE (Dec 17): Applications will now be accepted until 12 January 2027, 2:30 PM AoE."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "student_status",
+    "value": "students_or_recent_grads",
+    "quote": "Open to enrolled students and recent graduates (within 12 months of graduation)."
+   },
+   {
+    "category": "exception",
+    "value": "Applicants aged 19 to 20 may apply with written parental consent.",
+    "quote": "Applicants aged 19 to 20 may apply with written parental consent."
+   },
+   {
+    "category": "age",
+    "age_min": 21,
+    "age_max": null,
+    "quote": "You must be at least 21 years old at the time of application."
+   },
+   {
+    "category": "country",
+    "mode": "except",
+    "countries": [
+     "India"
+    ],
+    "quote": "Open to applicants worldwide, except residents of India."
+   },
+   {
+    "category": "exception",
+    "value": "Previous award winners are not eligible to apply again.",
+    "quote": "Previous award winners are not eligible to apply again."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "passport",
+    "status": "conditional",
+    "condition": "you are applying from outside your country of citizenship.",
+    "quote": "A copy of your passport is required only if you are applying from outside your country of citizenship."
+   },
+   {
+    "item": "cover letter",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include a cover letter."
+   },
+   {
+    "item": "resume",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include a current resume."
+   },
+   {
+    "item": "proof of enrollment",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include your proof of enrollment."
+   },
+   {
+    "item": "statement of financial need",
+    "status": "conditional",
+    "condition": "you are applying for the need-based award.",
+    "quote": "A statement of financial need is required only if you are applying for the need-based award."
+   },
+   {
+    "item": "portfolio",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach a link to your portfolio, though it is not required."
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Decisions will be sent on 25 January 2027, about three weeks after the deadline.",
+    "quote_b": "Applications close on 9 January 2027, 2:30 PM AoE (equivalent to 02:30 UTC on 10 January 2027)."
+   },
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Decisions will be sent on 25 January 2027, about three weeks after the deadline.",
+    "quote_b": "Applications close on 9 January 2027, 2:30 PM AoE (equivalent to 02:30 UTC on 10 January 2027)."
+   },
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Decisions will be sent on 25 January 2027, about three weeks after the deadline.",
+    "quote_b": "UPDATE (Dec 17): Applications will now be accepted until 12 January 2027, 2:30 PM AoE."
+   },
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Applications close on 9 January 2027, 2:30 PM AoE (equivalent to 02:30 UTC on 10 January 2027).",
+    "quote_b": "UPDATE (Dec 17): Applications will now be accepted until 12 January 2027, 2:30 PM AoE."
+   },
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Applications close on 9 January 2027, 2:30 PM AoE (equivalent to 02:30 UTC on 10 January 2027).",
+    "quote_b": "UPDATE (Dec 17): Applications will now be accepted until 12 January 2027, 2:30 PM AoE."
+   }
+  ],
+  "id": "n21"
+ },
+ "n22": {
+  "deadlines": [
+   {
+    "date": "2027-04-10",
+    "time": "18:00",
+    "timezone": "ET",
+    "what": "deadline",
+    "quote": "The application deadline is 10 April 2027 at 6:00 PM ET."
+   },
+   {
+    "date": "2027-05-06",
+    "time": null,
+    "timezone": null,
+    "what": "deadline",
+    "quote": "Decisions will be sent on 6 May 2027, about three weeks after the deadline."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "country",
+    "mode": "only",
+    "countries": [
+     "Brazil"
+    ],
+    "quote": "Applicants must be citizens or permanent residents of Brazil."
+   },
+   {
+    "category": "exception",
+    "value": "Previous award winners are not eligible to apply again.",
+    "quote": "Previous award winners are not eligible to apply again."
+   },
+   {
+    "category": "student_status",
+    "value": "students_or_recent_grads",
+    "quote": "Open to enrolled students and recent graduates (within 12 months of graduation)."
+   },
+   {
+    "category": "age",
+    "age_min": null,
+    "age_max": 25,
+    "quote": "Open to applicants who are no older than 25."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "GitHub repository",
+    "status": "required",
+    "condition": null,
+    "quote": "Applicants are required to provide a link to your public GitHub repository."
+   },
+   {
+    "item": "personal statement",
+    "status": "optional",
+    "condition": null,
+    "quote": "A personal statement (maximum 500 words) is optional but encouraged."
+   },
+   {
+    "item": "team roster",
+    "status": "conditional",
+    "condition": "you apply as a team, you must also submit a team roster.",
+    "quote": "If you apply as a team, you must also submit a team roster."
+   },
+   {
+    "item": "demo video",
+    "status": "required",
+    "condition": null,
+    "quote": "You must submit a 2-minute demo video."
+   },
+   {
+    "item": "letter of recommendation",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include one letter of recommendation."
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "The application deadline is 10 April 2027 at 6:00 PM ET.",
+    "quote_b": "Decisions will be sent on 6 May 2027, about three weeks after the deadline."
+   }
+  ],
+  "id": "n22"
+ },
+ "n23": {
+  "deadlines": [
+   {
+    "date": "2027-02-23",
+    "time": "17:00",
+    "timezone": "UTC+9",
+    "what": "deadline",
+    "quote": "Submit your entry before Feb. 23, 2027, 5:00 PM UTC+9."
+   },
+   {
+    "date": "2027-02-18",
+    "time": "12:00",
+    "timezone": "UTC+9",
+    "what": "deadline",
+    "quote": "Update (Feb 7): The application deadline has been moved up to 12:00 PM UTC+9 on Feb. 18, 2027."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "age",
+    "age_min": 21,
+    "age_max": 29,
+    "quote": "Applicants must be between 21 and 29 years old."
+   },
+   {
+    "category": "exception",
+    "value": "Applicants aged 19 to 20 may apply with written parental consent.",
+    "quote": "Applicants aged 19 to 20 may apply with written parental consent."
+   },
+   {
+    "category": "country",
+    "mode": "except",
+    "countries": [
+     "Canada",
+     "Kenya"
+    ],
+    "quote": "Open to applicants worldwide, except residents of Kenya and Canada."
+   },
+   {
+    "category": "student_status",
+    "value": "undergrad_only",
+    "quote": "Only full-time undergraduate students may apply."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "personal statement",
+    "status": "required",
+    "condition": null,
+    "quote": "Applicants are required to provide a personal statement (maximum 500 words)."
+   },
+   {
+    "item": "cover letter",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include a cover letter."
+   },
+   {
+    "item": "letter of recommendation",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach one letter of recommendation, though it is not required."
+   },
+   {
+    "item": "resume",
+    "status": "required",
+    "condition": null,
+    "quote": "Each application must include a current resume."
+   }
+  ],
+  "conflicts": [
+   {
+    "topic": "deadline",
+    "description": "different dates",
+    "quote_a": "Submit your entry before Feb. 23, 2027, 5:00 PM UTC+9.",
+    "quote_b": "Update (Feb 7): The application deadline has been moved up to 12:00 PM UTC+9 on Feb. 18, 2027."
+   }
+  ],
+  "id": "n23"
+ },
+ "n24": {
+  "deadlines": [
+   {
+    "date": "2027-01-09",
+    "time": "09:00",
+    "timezone": "GMT+5:30",
+    "what": "deadline",
+    "quote": "Submit your entry before January 9, 2027, 09:00 GMT+5:30."
+   }
+  ],
+  "eligibility": [
+   {
+    "category": "country",
+    "mode": "except",
+    "countries": [
+     "United States",
+     "United Kingdom"
+    ],
+    "quote": "Open to applicants worldwide, except residents of United States and United Kingdom."
+   },
+   {
+    "category": "exception",
+    "value": "Previous award winners are not eligible to apply again.",
+    "quote": "Previous award winners are not eligible to apply again."
+   },
+   {
+    "category": "student_status",
+    "value": "no_requirement",
+    "quote": "No student status is required; professionals and hobbyists are welcome."
+   }
+  ],
+  "deliverables": [
+   {
+    "item": "proof of enrollment",
+    "status": "optional",
+    "condition": null,
+    "quote": "Applicants may attach your proof of enrollment, though it is not required."
+   },
+   {
+    "item": "portfolio",
+    "status": "optional",
+    "condition": null,
+    "quote": "You may also include a link to your portfolio (optional)."
+   },
+   {
+    "item": "resume",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a current resume and a link to your public GitHub repository."
+   },
+   {
+    "item": "GitHub repository",
+    "status": "required",
+    "condition": null,
+    "quote": "Required materials: a current resume and a link to your public GitHub repository."
+   }
+  ],
+  "conflicts": [],
+  "id": "n24"
+ }
+}

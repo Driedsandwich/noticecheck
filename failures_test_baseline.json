@@ -1,0 +1,137 @@
+[
+ {
+  "id": "n27",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": null,
+  "false_conflict_entries": 1,
+  "confusion_entries": 1
+ },
+ {
+  "id": "n33",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": false,
+  "false_conflict_entries": 0,
+  "confusion_entries": 0
+ },
+ {
+  "id": "n36",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": true,
+  "false_conflict_entries": 0,
+  "confusion_entries": 1
+ },
+ {
+  "id": "n42",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": null,
+  "false_conflict_entries": 2,
+  "confusion_entries": 1
+ },
+ {
+  "id": "n43",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": null,
+  "false_conflict_entries": 1,
+  "confusion_entries": 1
+ },
+ {
+  "id": "n44",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": false,
+  "false_conflict_entries": 0,
+  "confusion_entries": 0
+ },
+ {
+  "id": "n46",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": null,
+  "false_conflict_entries": 1,
+  "confusion_entries": 0
+ },
+ {
+  "id": "n47",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": null,
+  "false_conflict_entries": 1,
+  "confusion_entries": 1
+ },
+ {
+  "id": "n48",
+  "deadline_ok": true,
+  "elig": {
+   "age": true,
+   "student": true,
+   "country": true,
+   "exception": true
+  },
+  "deliv_ok": true,
+  "deliv_missing": [],
+  "conflict_kept": false,
+  "false_conflict_entries": 0,
+  "confusion_entries": 0
+ }
+]
