@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>For AI agents — NoticeCheck</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./"><span class="mark" aria-hidden="true">✓</span> NoticeCheck</a>
+      <a class="agent-link" href="./">Back to the checklist <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell agent-page">
+    <section class="intro">
+      <h1 lang="en">For AI agents</h1>
+      <p>Pass in the notice text to get deadlines, eligibility, what to submit, and conflicts, all backed by exact quotes.</p>
+    </section>
+    <section class="input-panel">
+      <h2>CLI</h2>
+      <p>Install the Python package from the repository root. Pass a file or pipe in the notice text. The CLI writes JSON to standard output.</p>
+      <pre><code>python3 -m pip install .
+noticecheck check notice.txt
+noticecheck check - &lt; notice.txt</code></pre>
+      <p>The default check runs on your device. If your Claude CLI is signed in, <code>--llm</code> sends the full notice to Anthropic for Haiku to read.</p>
+      <pre><code>noticecheck check --llm notice.txt</code></pre>
+    </section>
+    <section class="input-panel">
+      <h2>MCP</h2>
+      <p>Install the package with the official MCP dependency. Start <code>noticecheck-mcp</code> from your client over stdio. Call <code>check_notice</code> with the full notice as a string in <code>text</code>.</p>
+      <pre><code>python3 -m pip install '.[mcp]'</code></pre>
+      <pre><code>{
+  "mcpServers": {
+    "noticecheck": { "command": "noticecheck-mcp", "args": [] }
+  }
+}</code></pre>
+    </section>
+    <section class="input-panel">
+      <h2>Browser</h2>
+      <p>After the checklist page loads, call this from JavaScript on the page. The check uses local browser rules.</p>
+      <pre><code>const result = window.noticecheck.check(text);</code></pre>
+      <p>The result includes <code>deadlines</code>, <code>eligibility</code>, <code>deliverables</code>, <code>conflicts</code>, and <code>dropped</code>, the number of items removed because their quotes could not be verified.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner"><span>NoticeCheck</span><a href="./THIRD_PARTY_NOTICES.txt" lang="en">Third-party notices</a></div>
+  </footer>
+</body>
+</html>
