@@ -2,6 +2,7 @@
 使い方: python3 -I baseline.py --set dev   (-> baseline_revised_out_dev.json)
 """
 import argparse, os, re, sys
+from bisect import bisect_right
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -160,19 +161,44 @@ def add_deadlines(result, quote):
             result.append({**value, "what": "deadline", "quote": quote})
 
 def deadline_conflicts(deadlines):
+    # Whether two entries differ depends only on date, time and zone, so equal values are compared once.
+    groups, members, instants = [], [], {}
+    for entry in deadlines:
+        zone = zone_key(entry["timezone"])
+        value = (entry["date"], entry["time"], zone)
+        if value not in instants:
+            instants[value] = len(members)
+            members.append([])
+        groups.append(instants[value])
+        members[instants[value]].append(len(groups) - 1)
+    values = list(instants)
+
+    def instant(index):  # a named region is looked up under its own spelling
+        spelling = deadlines[index]["timezone"]
+        key = (groups[index], spelling)
+        if key not in cache:
+            cache[key] = deadline_instant(deadlines[index], values[groups[index]][2])
+        return cache[key]
+
+    cache = {}
+    # For every value: the values that differ from it. Only those pairs are visited.
+    differs = []
+    for ad, at, az in values:
+        differs.append([g for g, (bd, bt, bz) in enumerate(values)
+                        if ad != bd or (at and bt and at != bt) or (az and bz and az != bz)])
     result = []
-    values = [(entry, zone_key(entry["timezone"])) for entry in deadlines]
-    for i, (a, az) in enumerate(values):
-        for b, bz in values[i + 1:]:
-            different = (a["date"] != b["date"]
-                         or (a["time"] and b["time"] and a["time"] != b["time"])
-                         or (az and bz and az != bz))
-            if different:
-                instant = deadline_instant(a, az)
-                if instant is not None and instant == deadline_instant(b, bz):
-                    continue
-                result.append({"topic": "deadline", "description": "different deadline values",
-                               "quote_a": a["quote"], "quote_b": b["quote"]})
+    for i, a in enumerate(deadlines):
+        if not differs[groups[i]]:
+            continue
+        if len(differs[groups[i]]) == 1:
+            others = members[differs[groups[i]][0]]
+        else:
+            others = sorted(index for g in differs[groups[i]] for index in members[g])
+        for j in others[bisect_right(others, i):]:
+            if instant(i) is not None and instant(i) == instant(j):
+                continue
+            result.append({"topic": "deadline", "description": "different deadline values",
+                           "quote_a": a["quote"], "quote_b": deadlines[j]["quote"]})
     return result
 
 def condition_from_quote(quote):

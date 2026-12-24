@@ -110,6 +110,19 @@ test("Intl handles regional DST, fixed offsets, date changes, and ambiguous or m
   assert.equal(deadlineInstant(input("2027-02-31", "12:00", "UTC")), null);
 });
 
+test("zone edges: zero offsets, the largest minute, and abbreviations without a known meaning", () => {
+  for (const zone of ["UTC+0", "UTC+00:00", "GMT-0:00"]) {
+    const text = `The deadline is April 4, 2027 (${zone}).\nReminder: The deadline is April 4, 2027 UTC.`;
+    assert.deepEqual(check(text).deadlines.map(({ timezone }) => timezone), [zone, "UTC"]);
+    assert.equal(check(text).conflicts.length, 0, zone);
+  }
+  const instant = (timezone) => deadlineInstant({ date: "2027-04-04", time: "12:00", timezone });
+  assert.equal(instant("UTC+05:59"), Date.UTC(2027, 3, 4, 6, 1));
+  assert.equal(instant("UTC+05:60"), null);
+  // Intl accepts some bare names such as MST. The checker must not guess what they mean.
+  assert.equal(instant("MST"), null);
+});
+
 test("AI requires a key, uses the original prompt, and verifies the simulated reply locally", async () => {
   const originalPrompt = read("../prompt.txt");
   assert.equal(promptTemplate, originalPrompt);
