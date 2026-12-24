@@ -19,8 +19,26 @@ def verify_entry(entry, text, *, exact=False):
             items = [item for item in items if isinstance(item, dict)]
         fields = ("quote_a", "quote_b") if sec == "conflicts" else ("quote",)
         keep = []
+        found = {}  # quote -> True / False: the same line is looked up once
+        near = 0    # items come in reading order, so look from the previous quote first
         for it in items:
-            if isinstance(it, dict) and all(quote_exists(text, it.get(field), exact) for field in fields):
+            if not isinstance(it, dict):
+                continue
+            ok = True
+            for field in fields:
+                quote = it.get(field)
+                if not exact or not isinstance(quote, str):
+                    ok = quote_exists(text, quote, exact)
+                else:
+                    if quote not in found:
+                        at = text.find(quote, near) if quote.strip() else -1
+                        if at >= 0:
+                            near = at
+                        found[quote] = at >= 0 or quote_exists(text, quote, exact)
+                    ok = found[quote]
+                if not ok:
+                    break
+            if ok:
                 keep.append(it)
         out[sec] = keep
         stat[sec] = [len(items), len(keep)]
