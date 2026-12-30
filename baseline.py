@@ -211,12 +211,15 @@ def extract(text):
         low = s.lower()
         add_deadlines(r["deadlines"], s)
         # --- 資格 ---
-        am = re.search(r"between (\d+) and (\d+)|aged (\d+)-(\d+)", s)
+        age_text = re.sub(r"\b(?:between \d+ and|at least) \d+\s+"
+                          r"(?:(?:team )?members|people|words|years of (?:work |professional )?experience)\b",
+                          " ", s, flags=re.I)
+        am = re.search(r"between (\d+) and (\d+)|aged (\d+)-(\d+)", age_text)
         if am:
             g = [x for x in am.groups() if x]
             r["eligibility"].append({"category": "age", "age_min": int(g[0]), "age_max": int(g[1]), "quote": s})
         else:
-            m1 = re.search(r"at least (\d+) years", s); m2 = re.search(r"no older than (\d+)", s)
+            m1 = re.search(r"at least (\d+) years", age_text); m2 = re.search(r"no older than (\d+)", s)
             if m1 or m2:
                 r["eligibility"].append({"category": "age", "age_min": int(m1[1]) if m1 else None,
                                          "age_max": int(m2[1]) if m2 else None, "quote": s})

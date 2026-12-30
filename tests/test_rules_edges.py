@@ -37,6 +37,17 @@ class RuleEdges(unittest.TestCase):
         self.assertEqual(student("Applicants must be enrolled in a degree program."), ["enrolled_degree"])
         self.assertEqual(student("Tell us if you are enrolled in a language course."), [])
 
+    def test_counts_and_experience_are_not_age_limits(self):
+        text = ("Teams must have between 2 and 5 members. "
+                "Applicants must have at least 2 years of experience. "
+                "Submit a personal statement between 300 and 500 words.")
+        self.assertEqual(extract(text)["eligibility"], [])
+        quote = "Teams must have between 2 and 5 members aged 18-25."
+        self.assertEqual(extract(quote)["eligibility"], [
+            {"category": "age", "age_min": 18, "age_max": 25, "quote": quote},
+        ])
+        self.assertEqual(extract("Applicants must be at least 18 years of age.")["eligibility"][0]["age_min"], 18)
+
 
 if __name__ == "__main__":
     unittest.main()
