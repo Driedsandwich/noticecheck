@@ -23,7 +23,12 @@ def main():
     )
     args = parser.parse_args()
     try:
-        text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8")
+        if args.file == "-":
+            text = sys.stdin.read()
+        else:
+            # A model quote can span lines, so keep the file's exact line endings.
+            with Path(args.file).open(encoding="utf-8", newline="" if args.llm else None) as source:
+                text = source.read()
         result = check_notice(text, llm=args.llm)
     except (OSError, UnicodeError, RuntimeError) as error:
         parser.exit(1, f"noticecheck: {error}\n")

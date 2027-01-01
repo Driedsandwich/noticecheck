@@ -89,6 +89,18 @@ test("rules distinguish actual deadlines from announcements and equivalent times
   }
 });
 
+test("team sizes, experience and word counts are not age limits", () => {
+  const text = [
+    "Teams must have between 2 and 5 members.",
+    "Applicants must have at least 2 years of experience.",
+    "Submit a personal statement between 300 and 500 words.",
+  ].join(" ");
+  assert.deepEqual(check(text).eligibility, []);
+  const quote = "Teams must have between 2 and 5 members aged 18-25.";
+  assert.deepEqual(check(quote).eligibility, [{ category: "age", age_min: 18, age_max: 25, quote }]);
+  assert.equal(check("Applicants must be at least 18 years of age.").eligibility[0].age_min, 18);
+});
+
 test("Intl handles regional DST, fixed offsets, date changes, and ambiguous or missing times", () => {
   const input = (date, time, timezone) => ({ date, time, timezone });
   const iso = (...args) => new Date(deadlineInstant(input(...args))).toISOString();
