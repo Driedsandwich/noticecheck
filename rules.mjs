@@ -126,12 +126,16 @@ export function conditionFromQuote(quote) {
 }
 
 function addEligibility(result, quote, low) {
-  const age = /between (\d+) and (\d+)|aged (\d+)-(\d+)/.exec(quote);
+  const ageText = quote.replace(
+    /\b(?:between \d+ and|at least) \d+\s+(?:(?:team )?members|people|words|years of (?:work |professional )?experience)\b/gi,
+    " ",
+  );
+  const age = /between (\d+) and (\d+)|aged (\d+)-(\d+)/.exec(ageText);
   if (age) {
     const [age_min, age_max] = age.slice(1).filter(Boolean).map(Number);
     result.push({ category: "age", age_min, age_max, quote });
   } else {
-    const min = /at least (\d+) years/.exec(quote);
+    const min = /at least (\d+) years/.exec(ageText);
     const max = /no older than (\d+)/.exec(quote);
     if (min || max) result.push({ category: "age", age_min: min ? Number(min[1]) : null, age_max: max ? Number(max[1]) : null, quote });
   }
